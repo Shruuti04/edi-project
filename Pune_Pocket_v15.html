@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pune Pocket – Outings planned before curfew</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F5FC;--card:#fff;--ink:#101b51;--mute:#59628F;--line:#DADFF2;--pri:#2F3FA8;--sun:#FFB627;--ok:#0B7F68;--okbg:#D9F3EC;--warn:#8A5600;--warnbg:#FFF0CC;--bad:#B3322A;--badbg:#FCE0DD;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1230;--card:#303b76;--ink:#EEF0FF;--mute:#A6ADD8;--line:#2B3470;--pri:#9AA6FF;--ok:#4BD6B6;--okbg:#0E3A33;--warn:#FFC554;--warnbg:#47360C;--bad:#FF8F85;--badbg:#4A1F1D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1230;--card:#171E47;--ink:#EEF0FF;--mute:#A6ADD8;--line:#2B3470;--pri:#9AA6FF;--ok:#4BD6B6;--okbg:#0E3A33;--warn:#FFC554;--warnbg:#47360C;--bad:#FF8F85;--badbg:#4A1F1D;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:6px}
+h3{font-size:1.1rem;margin:0 0 8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font-weight:800;font-size:1.25rem}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.9rem;margin-left:14px}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1B2272,#3B2A9B 60%,#5B34B8)}
+
+.hero .wrap{padding-top:54px;padding-bottom:150px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{font-size:1.1rem;max-width:44ch;opacity:.92;margin:16px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-size:.88rem;font-weight:600;backdrop-filter:blur(4px)}
+.btn{display:inline-block;background:var(--sun);color:#17204D;border:0;border-radius:12px;font:700 1rem "Instrument Sans",sans-serif;padding:13px 22px;cursor:pointer;text-decoration:none;min-height:46px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(.95)}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;z-index:1}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.2}}
+.moon{position:absolute;right:8%;top:36px;width:64px;height:64px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 50px 12px rgba(255,233,168,.4)}
+@media(prefers-reduced-motion:reduce){.hero,.star{animation:none}html{scroll-behavior:auto}}
+section{padding:34px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.form{margin-top:-84px;position:relative;z-index:5;border-top:6px solid var(--sun);box-shadow:0 12px 40px rgba(20,25,80,.18)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:0 10px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.note{font-size:.82rem;color:var(--mute);margin:8px 0 0}
+.vd{border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0}
+.vd.safe{background:var(--okbg);color:var(--ok)}.vd.tight{background:var(--warnbg);color:var(--warn)}.vd.late{background:var(--badbg);color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fare{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff}
+.rap{background:#E8B800;color:#222}.ub{background:#111}
+.b{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--okbg);color:var(--ok);margin-left:6px}
+.sub{font-size:.85rem;color:var(--mute)}
+.book{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tl{border-left:3px solid var(--line);margin:8px 0 0 8px;padding-left:18px}
+.tl div{position:relative;padding:7px 0}
+.tl div::before{content:"";position:absolute;left:-26px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--pri)}
+.tl .cur::before{background:var(--bad)}
+.tl b{color:var(--pri)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none}
+.opt label{margin:0;color:var(--ink);font-size:.95rem;font-weight:600;flex:1}
+.opt span{font-weight:700;color:var(--pri);white-space:nowrap;font-size:.9rem}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.meter div{height:100%;background:var(--ok);transition:width .3s}.meter.over div{background:var(--bad)}
+.mapbox svg{width:100%;height:auto;display:block}
+.sp{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.sp i{font-style:normal;font-size:1.3rem}
+footer{padding:26px 0 40px;color:var(--mute);font-size:.82rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav a:nth-child(n+3){display:none}.form{margin-top:-70px}}
+.lm{height:380px;width:100%;border-radius:14px;z-index:1;border:1px solid var(--line);display:block;background:var(--bg)}
+.tip{border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--okbg);color:var(--ink);font-size:.93rem}
+.tip b{color:var(--ok)}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+
+/* ===== v3 polish & new components ===== */
+:root{--sh:0 1px 2px rgba(23,32,77,.06),0 10px 30px rgba(23,32,77,.09)}
+:root[data-theme=dark]{--sh:0 10px 30px rgba(0,0,0,.4)}
+header{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header nav{margin-left:auto;margin-right:10px;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a,nav a:nth-child(n+3){display:inline-block;margin:0;padding:10px 12px;border-radius:99px;transition:.2s}
+nav a:hover{background:var(--line);color:var(--ink)}
+.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;flex:none}
+.card{border-radius:20px;box-shadow:var(--sh)}
+section>h2::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--sun),#E4572E);margin-bottom:10px}
+.btn{background:linear-gradient(135deg,#FFC94D,#FFB627);box-shadow:0 4px 14px rgba(255,182,39,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);filter:none}.btn:active{transform:none}
+.btn.alt{background:var(--card);box-shadow:none}.btn.alt:hover{border-color:var(--pri)}
+input:hover,select:hover,input:focus,select:focus{border-color:var(--pri)}
+.fare:hover{background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.hero h1{text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.err{color:var(--bad);font-size:.85rem;font-weight:600;min-height:1.2em;margin-top:6px}
+.pill{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 0 0 14px;font-weight:600;font-size:.9rem}
+.pill button,.mini{border:0;background:transparent;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px;font-size:1rem}
+.mini2{padding:10px 14px;font-size:.88rem;min-height:44px}
+.ck{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.9rem;color:var(--ink);min-height:44px;cursor:pointer}.ck input{width:20px;height:20px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.bar{display:flex;gap:4px;margin:8px 0}.bar i{flex:1;height:10px;border-radius:5px;background:var(--line)}.bar i.on{background:var(--ok)}.bar.hi i.on{background:var(--bad)}
+.b.w{background:var(--warnbg);color:var(--warn)}.b.x{background:var(--badbg);color:var(--bad)}
+.mt{margin-top:16px}.card.rainy{border-top:5px solid #4A90E2}
+.bl{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;transition:.25s;pointer-events:none;max-width:90vw;font-weight:600}.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:26px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr 1fr}.grid3>div:first-child{grid-column:span 2}.bl{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+/* ===== login page ===== */
+.auth{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg);overflow:auto}
+.auth[hidden]{display:none}
+.auth-side{position:relative;overflow:hidden;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:linear-gradient(135deg,#1B2272,#4B2FA8 55%,#E4572E)}
+.auth-side h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.auth-side h1 em{font-style:normal;color:var(--sun)}
+.auth-side p{max-width:40ch;opacity:.92;margin:0}
+.auth-side .brand{font-size:1.4rem}
+.ticks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;font-weight:600}
+.auth-main{display:grid;place-items:center;padding:24px}
+.auth-card{width:100%;max-width:420px;padding:28px}
+.auth-card h2{margin-bottom:4px}
+.at{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
+.at button{border:0;background:transparent;color:var(--mute);font:700 .95rem "Instrument Sans",sans-serif;min-height:44px;border-radius:9px;cursor:pointer}
+.at button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.auth form label{margin-top:12px}
+.pw{position:relative}.pw input{padding-right:48px}
+.pw button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:1rem}
+.usr{display:flex;align-items:center;gap:8px;margin-right:10px}.usr[hidden]{display:none}
+.av{width:34px;height:34px;border-radius:50%;background:var(--sun);color:#17204D;display:grid;place-items:center;font-weight:800;flex:none}
+#un{font-weight:600;font-size:.88rem;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{z-index:200}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth-side{padding:26px 24px}.auth-side p,.ticks{display:none}.auth-side h1{font-size:2rem}.moon{width:44px;height:44px;top:22px}}
+@media(max-width:760px){#un{display:none}}
+
+/* ===== v7: header fit, route cards, login polish ===== */
+.brand{white-space:nowrap}
+header nav{min-width:0;flex:1 1 auto;justify-content:flex-end}
+nav a,nav a:nth-child(n+3){padding:10px 9px;font-size:.86rem}
+.usr{flex:none;margin-right:8px}.usr .btn{white-space:nowrap;padding:8px 14px;min-height:40px}
+#un{max-width:90px}
+.ro{display:grid;gap:10px;margin:12px 0}
+.rc{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.rc[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+.rc .ic{font-size:1.7rem;grid-row:span 3;align-self:start}
+.rc .rt{font-weight:700}.rc .rs{font-weight:700;color:var(--pri)}.rc .rn{font-size:.88rem;color:var(--mute)}
+.rc .rb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rc .rb .btn{padding:8px 14px;min-height:40px;font-size:.88rem}
+.b.sun{background:var(--sun);color:#17204D}.b.blu{background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri)}
+.lm{height:420px}.lm[hidden]{display:none}.mfb{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);position:relative;z-index:2}.mfb svg{width:100%;height:auto;display:block;border-radius:10px;background:var(--bg)}.mfb p{margin:10px 0 0;font-size:.88rem;color:var(--mute)}.mapwrap{position:relative;border-radius:14px;background:var(--bg)}.mapwrap .ph[hidden]{display:none}.mapwrap .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:.9rem;z-index:0}.mapwrap iframe{position:relative;z-index:1;background:transparent}
+.demo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:.88rem;color:var(--mute)}
+.demo b{color:var(--ink)}
+.auth input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 18%,transparent)}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.pwm{height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.pwm i{display:block;height:100%;width:0;background:var(--bad);transition:width .2s,background .2s}
+@media(max-width:860px){.auth{grid-template-rows:auto 1fr}.auth-side{padding:16px 22px;min-height:0;flex-direction:row;align-items:center}.auth-side h1,.auth-side p,.ticks,.auth-side .moon{display:none}.auth-main{align-items:start;padding:16px 16px 28px}}
+@media(max-width:700px){header nav{display:none}.usr{margin-left:auto}}
+@media(max-width:560px){.lm{height:320px}.rc .rb .btn{flex:1 1 140px}}
+
+/* ===== 3D scenes (login + home header) & phone polish ===== */
+.city3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.hero .moon,.hero #stars,.hero .sky,.city3d{display:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg))}
+.hero::before{display:none}
+.auth-side .moon{display:none}
+.auth-side>:not(canvas){position:relative;z-index:2}
+.auth-side::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(20,16,76,.7),rgba(20,16,76,.18) 78%,rgba(20,16,76,0))}
+.auth-main{perspective:1100px}
+.auth-card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out;animation:cardIn .9s cubic-bezier(.2,.8,.2,1) backwards;box-shadow:0 30px 80px rgba(8,10,40,.35),0 0 0 1px color-mix(in srgb,var(--pri) 22%,transparent)}
+@keyframes cardIn{from{opacity:0;transform:translateY(46px) rotateX(18deg) scale(.95)}to{opacity:1;transform:none}}
+.auth-side .ticks li{animation:tickIn .8s cubic-bezier(.2,.8,.2,1) backwards}
+.auth-side .ticks li:nth-child(2){animation-delay:.12s}.auth-side .ticks li:nth-child(3){animation-delay:.24s}
+@keyframes tickIn{from{opacity:0;transform:translateX(-24px) rotateY(40deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.auth-card,.auth-side .ticks li{animation:none}}
+@media(max-width:860px){.auth-side{min-height:132px}.auth-side::after{background:linear-gradient(90deg,rgba(20,16,76,.6),rgba(20,16,76,.1))}}
+@media(max-width:700px){
+ .hero::before{background:linear-gradient(180deg,rgba(20,16,76,.62),rgba(20,16,76,.4) 65%,rgba(20,16,76,.1))}
+ .hero .wrap{padding-bottom:130px}
+ header .wrap{height:auto;flex-wrap:wrap;row-gap:2px;padding-top:6px;padding-bottom:4px}
+ header nav{display:flex!important;order:3;flex:0 0 100%;justify-content:flex-start;margin:0;min-width:0;overflow-x:auto;gap:8px;padding:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{margin:0;flex:none;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.84rem;white-space:nowrap}
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 112px)}
+}
+
+.ola{background:#1C1C1C;color:#D4E157}.ind{background:#9BE22B;color:#1b2b00}
+.cmpw{overflow-x:auto;margin:6px -4px 0;padding:0 4px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:420px;font-size:.88rem}
+.cmp th,.cmp td{text-align:center;padding:8px 4px;background:color-mix(in srgb,var(--pri) 6%,transparent)}
+.cmp thead th{background:none;font-size:.78rem;padding:0 2px 2px}
+.cmp thead .logo{margin:0 auto 3px;width:30px;height:30px}
+.cmp tbody th{text-align:left;padding-left:10px;border-radius:12px 0 0 12px;font-size:.84rem;white-space:nowrap}
+.cmp tbody td:last-child{border-radius:0 12px 12px 0}
+.cmp tbody th small{display:block;font-weight:500;color:var(--mute);font-size:.72rem}
+.cmp td b{display:block;font-size:1rem}.cmp td small{display:block;color:var(--mute);font-size:.7rem}
+.cmp td.low{background:var(--okbg);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.cmp td.low b::after{content:" ✓"}
+.hl{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:600;margin:6px 0 4px;font-size:.92rem}
+.pubh{margin:14px 0 4px;font-size:1rem}
+.ic2{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:1.1rem;background:var(--card);border:1px solid var(--line)}
+.book .btn{flex:1 1 120px;text-align:center;padding:11px 12px}
+
+/* ===== Minimal theme ===== */
+:root,:root[data-theme="light"]{--bg:#fafafa;--card:#fff;--ink:#161616;--mute:#666;--line:#e6e6e6;--pri:#222;--sun:#222;--ok:#2f6650;--okbg:#eef3f0;--warn:#755a20;--warnbg:#f6f2e8;--bad:#97423b;--badbg:#f7eeed;--sh:0 1px 3px rgba(0,0,0,.05)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--card:#181818;--ink:#ededed;--mute:#9b9b9b;--line:#2b2b2b;--pri:#ddd;--sun:#ddd;--ok:#90c4aa;--okbg:#18231e;--warn:#d5bd83;--warnbg:#262117;--bad:#e09a93;--badbg:#2a1a19}}
+:root[data-theme="dark"]{--bg:#111;--card:#181818;--ink:#ededed;--mute:#9b9b9b;--line:#2b2b2b;--pri:#ddd;--sun:#ddd;--ok:#90c4aa;--okbg:#18231e;--warn:#d5bd83;--warnbg:#262117;--bad:#e09a93;--badbg:#2a1a19;--sh:none}
+h1,h2,h3,.brand{font-family:"Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.moon,.star,.sky,.hero::before,.hero::after,.auth-side::before,.auth-side::after,section>h2::before{display:none!important}
+.hero,.auth-side{background:var(--bg)!important;color:var(--ink)!important}
+.hero h1,.hero h1 em,.auth-side h1,.auth-side h1 em,.mt{color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor;text-shadow:none}
+.hero h1 em,.auth-side h1 em{color:var(--mute)!important}
+.hero .wrap{padding-top:40px;padding-bottom:40px}
+.chips span{background:var(--card);border-color:var(--line);color:var(--mute)}
+.btn{background:var(--ink)!important;color:var(--bg)!important;border:1px solid var(--ink);border-radius:10px;box-shadow:none!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border-color:var(--line)}
+.card,.auth-card{border-radius:14px;box-shadow:var(--sh)!important;background:var(--card)!important;border:1px solid var(--line)}
+.form{margin-top:0;border-top:1px solid var(--line)}
+.logo,.av,.b.sun{background:var(--line)!important;color:var(--ink)!important}
+/* motion */
+.auth-card{transform:none!important;animation:soft .6s ease both!important}
+.auth-side .ticks li{animation:soft .6s ease both!important}
+.hero .wrap{animation:soft .7s cubic-bezier(.2,.7,.2,1) both}
+.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)!important}
+.btn,.card,input,select,nav a{transition:background-color .25s,color .25s,border-color .25s,transform .25s,opacity .25s}
+.btn:hover{transform:translateY(-1px);opacity:.88}
+.card:hover{border-color:var(--mute)}
+@keyframes soft{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input{accent-color:var(--ink)}
+
+/* ===== Fluid motion and mobile ===== */
+.btn:active{transform:scale(.97)}
+input:focus,select:focus{border-color:var(--ink)}
+nav a.on{color:var(--ink);border-color:var(--ink)!important}
+#toast{transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+button,a,select,input{touch-action:manipulation}
+@media(max-width:700px){header nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}header nav a{white-space:nowrap;flex:0 0 auto}.card:hover{border-color:var(--line)}}
+/* stop sideways scrolling on phones */
+.two>*,.grid>*,header nav,header .wrap>*{min-width:0}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)!important}header .wrap{flex-wrap:wrap;height:auto!important;padding-top:8px;padding-bottom:8px}header nav{width:100%}header nav a:first-child{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="at">
+<div class="auth-side"><div class="moon"></div><div class="brand">📍 Pune Pocket</div><h1>Go out.<br>Get back <em>before curfew.</em></h1><p>Plan rides, metro routes and bill splits for your hostel outings — all in one place.</p><ul class="ticks"><li>🚖 Cheapest ride: Ola, Uber, Rapido &amp; inDrive</li><li>🛡️ Curfew-safe return plans</li><li>🧾 Split bills in seconds</li></ul></div>
+<div class="auth-main"><div class="card auth-card">
+<div class="at" role="tablist"><button role="tab" id="atl" aria-selected="true" type="button">Log in</button><button role="tab" id="ats" aria-selected="false" type="button">Sign up</button></div>
+<h2 id="at">Welcome back</h2><p class="sub" id="asub">Log in to see your saved outings.</p>
+<form id="af" novalidate>
+<div id="fn" hidden><label for="an">Full name</label><input id="an" autocomplete="name" maxlength="30"></div>
+<label for="ae">Email</label><input id="ae" type="email" autocomplete="email" maxlength="60" autocapitalize="off" spellcheck="false" inputmode="email" required>
+<label for="ap">Password</label><div class="pw"><input id="ap" type="password" autocomplete="current-password" maxlength="64" required><button type="button" id="ashow" aria-label="View password">👁️</button></div>
+<div id="pwm" class="pwm" hidden><i></i></div><div id="fc" hidden><label for="ac">Confirm password</label><input id="ac" type="password" autocomplete="new-password" maxlength="64"></div>
+<label class="ck"><input type="checkbox" id="akeep" checked> Keep me signed in</label>
+<div id="astore" class="warnbox" hidden>Browser storage is blocked here, so your account will only last until you close this tab.</div><div id="aerr" class="err" role="alert"></div>
+<button class="btn" id="asend" type="submit" style="width:100%">Log in</button>
+</form>
+<button class="btn alt" id="aguest" type="button" style="width:100%;margin-top:10px">Continue as guest</button>
+<div class="demo"><span>Demo: <b>demo@punepocket.com</b> / <b>Demo@123</b></span><button class="btn alt mini2" id="ademo" type="button">Use demo</button></div>
+<p class="note">Accounts are stored only in this browser (no server) — don't reuse an important password.</p>
+</div></div></div>
+
+<header><div class="wrap"><div class="brand">📍 Pune Pocket</div><nav><a href="#plan">Plan</a><a href="#results">Rides</a><a href="#mroute">Metro route</a><a href="#live">Map &amp; routes</a><a href="#map">Walk</a><a href="#do">Do &amp; Eat</a><a href="#exp">Expenses</a><a href="#saved">Outings</a></nav><div class="usr" id="usr" hidden><span class="av" id="av" aria-hidden="true"></span><span id="un"></span><button class="btn alt mini2" id="lo" type="button">Log out</button></div><button class="tg" id="theme" type="button" aria-label="Switch between dark and light theme">🌙</button></div></header>
+
+<div class="hero">
+<div class="wrap">
+<div class="chips"><span>🎓 Made for hostel students</span><span>🌙 Curfew-safe plans</span><span>💸 Cheapest ride</span></div>
+<h1>Go out.<br>Get back <em>before curfew.</em></h1>
+<p>Pick a place in Pune. We’ll tell you when to leave, which ride is cheaper, what to do, where to eat — and when to head home.</p>
+<a class="btn" href="#plan">Plan my outing →</a>
+</div>
+<svg class="sky" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--bg)" d="M0 130V80h60V60h40v20h50V40h30V20h20v20h30v50h60V55h50v35h70V65h40V30h35v35h45v30h80V70h60V45h40v40h70V60h50v30h60V50h30v40h80V75h50V55h45v40h60V85h50v45z"/></svg>
+</div>
+
+<div class="wrap">
+<form class="card form" id="plan" onsubmit="return false">
+<div class="grid">
+<div style="grid-column:span 2"><label for="dest">Where to?</label><select id="dest"></select></div>
+<div><label for="grp">People</label><input id="grp" type="number" min="1" max="" value="30"></div>
+<div><label for="bud">Budget / person (₹)</label><input id="bud" type="number" min="100" step="50" value="800"></div>
+<div><label for="from">Pickup</label><select id="from"><option>VIT main gate (Bibwewadi)<VIT PUNE (KONDHWA)></VIT></option></select></div>
+<div><label for="st">Leave hostel at</label><input id="st" type="time" value="17:30"></div>
+<div><label for="cf">Hostel curfew</label><input id="cf" type="time" value="21:30"></div>
+<div><label for="bf">Safety buffer (min)</label><input id="bf" type="number" min="0" step="5" value="15" max="30"></div>
+</div>
+<p class="note">Fares, timings and prices are <b>approximate sample data</b> (clearly labelled) — always confirm in the Ola / Uber / Rapido / inDrive app before booking.</p>
+<div id="fe" class="err" role="alert"></div><div class="row"><input id="oname" type="text" maxlength="40" placeholder="Outing name (optional)" aria-label="Outing name" style="max-width:240px"><button class="btn" id="save" type="button">💾 Save outing</button><button class="btn alt" id="share" type="button">🔗 Share link</button></div></form>
+
+<section id="results">
+<div id="verdict"></div>
+<div class="card mt" id="safety"><h3>🛡️ Return-journey safety check</h3><div class="row"><div style="flex:1;min-width:180px"><label for="rmode">Return by</label><select id="rmode"><option value="ride">Cab / auto / bike taxi</option><option value="metro">Metro + auto</option></select></div><button class="btn alt" id="remind" type="button">🔔 Remind me 15 min before</button></div><div id="sf"></div></div>
+<div class="mt" id="oh"></div><div class="mt" id="wx"></div>
+<div class="two">
+<div class="card"><h3>🚖 Ola vs Uber vs Rapido vs inDrive — which is cheaper?</h3><div id="fares"></div><div class="book" id="book"></div></div>
+<div class="card"><h3>🚇 Metro &amp; route</h3><div id="metro"></div><h3 style="margin-top:14px">⏱️ Your evening</h3><div class="tl" id="tl"></div></div>
+</div>
+</section>
+
+<section id="mroute">
+<h2>Full route: VIT gate → spot → back home</h2>
+<p class="sub">Meet at one point (VIT main gate), split the cost, change line where needed. Pick any of 14 places — outbound, change of line, last mile and return are planned for your group and curfew.</p>
+<div class="card"><div class="row"><div style="flex:1;min-width:160px"><label for="mdest">Metro trip to</label><select id="mdest"></select></div><label style="display:flex;gap:8px;align-items:center;margin:18px 0 0"><input type="checkbox" id="noauto" style="width:20px;height:20px">No shared auto found</label></div><div id="mj"></div></div>
+</section>
+<section id="live">
+<h2>Map &amp; best way to go</h2>
+<p class="sub">Real Google Map with every way to get there. We rank them for your group — pick one to see it on the map, or open it in Google Maps for turn-by-turn.</p>
+<div class="card"><div class="row"><button class="btn" id="loc" type="button">📡 Use my location</button><button class="btn alt" id="mode" type="button">🏢 I'm already at the destination</button></div>
+<div id="advice"></div>
+<div class="mapwrap"><div class="ph">🗺️ Loading Google Map… if it stays blank, check your internet or use “Open selected route in Google Maps” below.</div><iframe id="gm" class="lm" title="Google Maps route" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div id="mfb" class="mfb" hidden></div></div>
+<h3 id="rh" style="margin-top:16px">Ways to get there</h3><p class="sub" id="rsub"></p>
+<div class="ro" id="routes"></div>
+<div class="row"><a class="btn" id="gopen" target="_blank" rel="noopener">🗺️ Open selected route in Google Maps ↗</a><a class="btn alt" id="gtrans" target="_blank" rel="noopener">🚇 Transit directions ↗</a><a class="btn alt" id="gmetro" target="_blank" rel="noopener">📍 Nearest metro ↗</a></div>
+<p class="note">Map by Google Maps (needs internet). Fares and times are estimates for your group size (“Best” balances cost and time) — metro positions are approximate, verify in the Pune Metro app and the ride apps.</p></div>
+</section>
+<section id="map">
+<h2>Around the spot — what’s walkable</h2>
+<p class="sub">Compass-style map: the ring shows walking minutes, the letters show which direction to walk.</p>
+<div class="two"><div class="card mapbox" id="svgmap"></div><div class="card"><h3>🚶 Walk from here</h3><div id="walks"></div><div class="book"><a class="btn alt" id="gmap" target="_blank" rel="noopener">Open real map ↗</a></div></div></div>
+</section>
+
+<section id="do">
+<h2>Pick what you’ll do &amp; eat</h2>
+<p class="sub">Tick activities — cost and time are added to your plan automatically.</p>
+<div class="two">
+<div class="card"><h3>🎮 Things to do</h3><div id="acts"></div></div>
+<div class="card"><h3>🍜 Famous food spots</h3><div id="food"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>💰 Your spend per person</h3><div id="spend"></div></div>
+<div class="two"><div class="card"><h3>🧾 Split the bill</h3><div id="split"></div></div>
+<div class="card"><h3>🎲 Not sure? Try these</h3><div class="row"><button class="btn" id="sur" type="button">Surprise me (fits budget)</button><button class="btn alt" id="wa" type="button">Share on WhatsApp</button></div><div id="sres" class="sub"></div></div></div>
+</section>
+<section id="exp"><h2>Expense tracker</h2><p class="sub">Add who paid what — we work out who owes whom with the fewest payments.</p>
+<div class="two"><div class="card"><h3>👥 People</h3><div id="ppl" class="row"></div>
+<div class="row"><input id="pn" maxlength="20" placeholder="Add a name" aria-label="New person's name" style="flex:1;min-width:130px"><button class="btn alt" id="padd" type="button">Add person</button></div>
+<h3 style="margin-top:14px">➕ <span id="xt">Add expense</span></h3>
+<div class="grid3"><div><label for="xd">What for?</label><input id="xd" maxlength="40" placeholder="e.g. Rapido ride"></div><div><label for="xa">Amount (₹)</label><input id="xa" type="number" min="1" max="100000" step="1" inputmode="numeric"></div><div><label for="xp">Paid by</label><select id="xp"></select></div></div>
+<label style="margin-top:10px">Shared by</label><div id="xs" class="row"></div>
+<div id="xe" class="err" role="alert"></div>
+<div class="row"><button class="btn" id="xadd" type="button">Add expense</button><button class="btn alt" id="xcan" type="button" hidden>Cancel edit</button></div>
+<p class="note">Quick add from your current plan:</p><div id="xq" class="row"></div></div>
+<div class="card"><h3>🧾 Expenses</h3><div id="xl"></div><h3 style="margin-top:14px">⚖️ Balances</h3><div id="xb"></div><h3 style="margin-top:14px">🤝 Settle up</h3><div id="xset"></div>
+<div class="row"><button class="btn alt" id="xcopy" type="button">📋 Copy summary</button><button class="btn alt" id="xwa" type="button">Share on WhatsApp</button></div></div></div></section>
+<section id="saved"><h2>My outings</h2><p class="sub">Saved on this device only (browser storage).</p>
+<div class="two"><div class="card"><h3>📁 Saved plans</h3><div id="ol"></div></div><div class="card"><h3>📊 Spend by month</h3><div id="oc"></div></div></div></section>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<footer><div class="wrap">Pune Pocket · EDI project, VIT Pune · A planning guide: fares, traffic, hours and crowds change.</div></footer>
+
+<script>
+const VIT=[18.4636,73.8680];
+const D={
+tribeca:{n:"Tribeca High Street, NIBM",ll:[18.4766,73.9087],km:6.8,night:"Open-air walkway looks best after dark — go for the lights.",
+metro:"No metro reaches this area, so a cab/auto/bike taxi is the way. Route: VIT Bibwewadi → Kondhwa/NIBM Road → Tribeca (~25–30 min).",
+walk:[["🎬","Cinebar / Connplex cinema",0,3,"along the main walkway"],["🛍️","Shopping brands (Levi’s, Puma, Nykaa…)",270,2,"stroll the high street"],["🌳","Anandvan forest edge",90,5,"quiet evening walk"],["🏢","The Ark",45,4,"neighbouring complex"]],
+acts:[["Gaming zone (sample: ~6 games)",350,45],["Movie at premium cinema (sample)",450,120],["Window shopping on the high street",0,40],["Dessert &amp; chill",150,30]],
+food:[["Hippie@Heart","Café / bar bites","₹300–500"],["Urban Foundry","Casual dining","₹400–600"],["Food-court style snacks","Quick bites","₹150–250"]]},
+fc:{n:"FC Road (Fergusson College Road)",ll:[18.5236,73.8410],km:11.5,night:"Peak student vibe 6–9 pm. Street food at every corner.",
+metro:"Nearest metro stations are in the Shivajinagar/Civil Court area (verify in the Pune Metro app). Metro + short auto is usually cheapest for solo trips.",
+walk:[["☕","Good Luck Café",0,2,"on the main strip"],["📚","Book &amp; thrift stalls",180,4,"side lanes"],["🎓","Fergusson College lawns",300,5,"calm sit-down spot"],["🍛","Vaishali / Roopali",90,3,"classic breakfast-style places"]],
+acts:[["Street shopping",200,45],["Chai &amp; bun-maska stop",80,20],["Dessert crawl",200,30]],
+food:[["Vaishali","South Indian classic","₹150–250"],["Roopali","Quick veg meals","₹150–250"],["Good Luck Café","Bun maska &amp; chai","₹100–200"]]},
+kp:{n:"Koregaon Park",ll:[18.5362,73.8938],km:13,night:"Cafés and lit-up lanes are best after sunset.",
+metro:"No direct metro. Closest is Pune Railway Station area; take a cab for the last stretch (verify on the metro app).",
+walk:[["☕","German Bakery",0,2,"just down the lane"],["🌿","North Main Road cafés",90,4,"cluster of cafés"],["🧘","Osho Teerth Park",0,10,"green walk, closes early"],["🛍️","Boutique lanes",270,5,"window shopping"]],
+acts:[["Café hopping",350,60],["Window shopping",0,40],["Dessert stop",200,30]],
+food:[["German Bakery","Café classics","₹300–500"],["Local café row","Brunch / snacks","₹300–600"]]},
+sw:{n:"Shaniwar Wada &amp; Laxmi Road",ll:[18.5195,73.8553],km:8.5,night:"Wada lights up in the evening; Laxmi Road shops close ~9 pm.",
+metro:"Close to Mandai / Swargate-side stations (verify on the metro app). Swargate is the nearest hub to VIT — metro is a strong option here.",
+walk:[["🏯","Shaniwar Wada",0,3,"main attraction"],["🛍️","Laxmi Road",180,6,"shopping street"],["🍨","Old-Pune sweet shops",90,5,"local mithai"]],
+acts:[["Shaniwar Wada entry (sample)",25,45],["Laxmi Road shopping",300,60],["Misal / street snacks",120,25]],
+food:[["Bedekar Misal","Misal pav","₹100–150"],["Local chaat stalls","Quick bites","₹60–120"]]}
+};
+D.phx={n:"Phoenix Marketcity &amp; Avenue of Stars, Viman Nagar",ll:[18.5622,73.9167],km:14,night:"Mall stays open late — but plan your return before the last metro.",metro:"Metro to Ramwadi (end of Aqua line), then ~1 km walk or auto. See the Metro route section below.",walk:[["🛍️","Phoenix Marketcity",0,2,"main mall"],["🌟","Avenue of Stars",90,5,"open-air strip"]],acts:[["Window shopping",0,60],["Gaming / arcade (sample)",300,45],["Movie (sample)",350,120]],food:[["Food court","Many options","₹200–350"],["Café stops","Dessert / coffee","₹200–400"]]};
+const mk=(n,ll,km,e,night,metro,acts,food)=>({n,ll,km,night,metro,walk:[[e,n.split(",")[0],0,2,"right at the spot"],["🚶","Nearby lanes &amp; cafés",90,5,"explore on foot"]],acts,food});
+Object.assign(D,{
+amanora:mk("Amanora Mall, Hadapsar",[18.5176,73.9344],11,"🛍️","Big mall, lively on weekends — leave early, it’s far.","No metro reaches Hadapsar. Rapido/auto split is the way; PMPML buses go via Swargate–Hadapsar (check app).",[["Window shopping",0,60],["Gaming / bowling (sample)",350,60],["Movie (sample)",350,120]],[["Food court","Many options","₹200–350"],["Café / dessert","Chill stop","₹200–400"]]),
+seasons:mk("Seasons Mall, Magarpatta",[18.5196,73.9301],10.5,"🛍️","Calm, clean mall inside Magarpatta City.","No metro nearby. Rapido split is usually cheapest for groups.",[["Window shopping",0,45],["Movie (sample)",350,120],["Dessert",150,30]],[["Food court","Quick bites","₹200–350"],["Magarpatta cafés","Casual","₹250–450"]]),
+sgs:mk("SGS Mall, Camp",[18.5170,73.8790],8,"🛍️","Compact mall on Camp side; MG Road is walkable.","Nearest metro: Ruby Hall Clinic / Pune Railway Station (~2 km) — auto for last stretch.",[["Window shopping",0,40],["Movie (sample)",300,120],["Snacks",120,25]],[["Food court","Quick bites","₹150–300"],["Camp eateries","Local","₹150–300"]]),
+bk:mk("Burger King, MG Road Camp",[18.5155,73.8785],8,"🍔","MG Road lights up after dark; shops close ~10 pm.","Nearest metro: Ruby Hall Clinic / Pune Railway Station (~2 km) — auto for last stretch.",[["Walk MG Road",0,40],["Street shopping",250,45],["Dessert / Kayani-style bakery",120,25]],[["Burger King","Burgers &amp; combos","₹150–300"],["Kayani Bakery (Camp)","Shrewsbury biscuits","₹100–200"]]),
+dagdu:mk("Dagdusheth Halwai Ganpati, Budhwar Peth",[18.5163,73.8561],7,"🛕","Evening aarti is beautiful; queues are shorter on weekdays.","Metro works well: Swargate → Budhwar Peth (2 stops), then ~10 min walk.",[["Darshan (free)",0,30],["Laxmi Road shopping",250,45],["Sweets &amp; chaat",100,25]],[["Local mithai shops","Sweets","₹60–150"],["Bedekar Misal area","Misal pav","₹100–150"]]),
+tulsi:mk("Tulsi Baug, Budhwar Peth",[18.5130,73.8553],6.5,"🛍️","Busy market — best 6–8 pm; shops close ~9 pm.","Metro works well: Swargate → Mandai (1 stop), then ~8 min walk.",[["Shopping (accessories, home décor)",300,60],["Street snacks",100,25]],[["Local chaat stalls","Quick bites","₹60–120"],["Old-Pune sweet shops","Mithai","₹60–150"]]),
+okayama:mk("Okayama Friendship Garden, Sinhagad Rd",[18.4902,73.8329],6,"🌳","Peaceful evening walk; gardens may close by ~8 pm — check timings.","No metro. Go to Swargate, then auto/bus on Sinhagad Road — or Rapido split direct.",[["Garden entry (sample)",20,60],["Picnic &amp; photos",0,40]],[["Sinhagad Rd cafés","Snacks","₹150–300"],["Street chai &amp; vada pav","Quick bites","₹40–100"]]),
+saras:mk("Saras Baug, Sadashiv Peth",[18.5008,73.8497],5.5,"🌳","Garden + Ganpati temple; closes around evening — check timings.","Closest metro: Swargate (~1.5 km walk or short auto).",[["Garden walk",10,45],["Temple darshan",0,20]],[["Bhel &amp; chaat stalls","Quick bites","₹50–100"],["Nearby cafés","Snacks","₹100–250"]]),
+parvati:mk("Parvati Hill",[18.4959,73.8441],5.5,"⛰️","Climb ~100+ steps for a night view of the city; go before dark for safety.","Closest metro: Swargate (~2.5 km) — then auto.",[["Climb &amp; view",0,60],["Temple museum (sample)",20,20]],[["Street chai &amp; snacks","Quick bites","₹50–120"]]), aga_khan_palace: mk("Aga Khan Palace", [18.5523, 73.9015], 5.5, "🏛️",
+"Explore the historic palace, beautiful gardens and museum dedicated to Mahatma Gandhi. A peaceful place for history lovers.",
+"Closest metro: Ramwadi (~2 km) – then auto.",
+[["Palace visit", 0, 60], ["Museum tour", 20, 30]],
+[["Local snacks &amp; refreshments", "Quick bites", "₹50–120"]]), sinhagad_fort: mk("Sinhagad Fort", [18.3656, 73.7556], 5.5, "🏰",
+  "Historic hilltop fortress ~30 km southwest of Pune, famous for the Battle of Sinhagad, sweeping Sahyadri views, and early morning treks.",
+  "Closest metro: Swargate (~28 km) 🚇 then cab or PMPML bus 50 to Sinhagad Paytha.",
+  [["Fort exploration &amp; viewpoints", 50, 120], ["Trek from Paytha", 0, 150]],
+  [["Pithla bhakri &amp; kanda bhaji", "Local food", "₹150–300"]]), katraj_zoo: mk("Rajiv Gandhi Zoo, Katraj", [18.4525, 73.8568], 5.5, "🐅",
+  "130-acre wildlife park and snake park in Katraj featuring tigers, leopards, reptiles, and Katraj Lake; closed on Wednesdays.",
+  "Closest metro: Swargate (~5.5 km) 🚇 then auto or PMPML bus.",
+  [["Zoo &amp; snake park visit", 60, 180], ["Battery-operated cart tour", 50, 45]],
+  [["Outside snacks &amp; Katraj Dairy ice cream", "Quick bites", "₹50–150"]]), marunji_hills: mk("Marunji Hills, Hinjawadi", [18.6030, 73.7001], 5.5, "⛰️",
+  "Scenic hilltop trail near Hinjawadi Phase 2 offering 360-degree sunrise and sunset views over the IT park and Sahyadri foothills.",
+  "Closest metro: Wipro Circle / Hinjawadi (~3 km) 🚇 then short auto or walk.",
+  [["Short hill trek &amp; sunset view", 0, 60], ["Golden-hour photography", 0, 45]],
+  [["Cafés &amp; street snacks in Marunji / Hinjawadi", "Quick bites", "₹50–200"]]),lal_mahal: mk("Lal Mahal, Kasba Peth", [18.5187, 73.8565], 5.5, "🏰",
+  "Reconstructed red palace in Kasba Peth where Chhatrapati Shivaji Maharaj spent his childhood; right across from Shaniwar Wada.",
+  "Closest metro: Kasba Peth (~550 m walk) 🚇 or PMC (~700 m walk).",
+  [["Palace &amp; gallery visit", 5, 30], ["Walk to Shaniwar Wada", 0, 45]],
+  [["Old Pune street food &amp; mastani nearby", "Quick bites", "₹50–150"]]), pataleshwar_temple: mk("Pataleshwar Cave Temple, JM Road", [18.5270, 73.8500], 5.5, "🛕",
+  "8th-century Rashtrakuta rock-cut Shiva temple carved from a single basalt rock on Jangali Maharaj Road, featuring a circular Nandi mandapa.",
+  "Closest metro: Shivaji Nagar (~600 m walk) 🚇 or PMC (~900 m walk).",
+  [["Cave temple &amp; Nandi mandapa visit", 0, 45], ["Walk along JM Road", 0, 45]],
+  [["JM Road cafés &amp; South Indian breakfast", "Quick bites", "₹80–250"]])});
+
+const M=[["Swargate",18.5018,73.8583],["Mandai",18.5113,73.8558],["Budhwar Peth",18.5149,73.8557],["Civil Court",18.5231,73.8564],["Shivajinagar",18.5320,73.8520],["Deccan Gymkhana",18.5167,73.8408],["Garware College",18.5122,73.8374],["Pune Railway Stn",18.5283,73.8741],["Bund Garden",18.5337,73.8788],["Ramwadi",18.5599,73.9015]];
+const hv=(a,b,c,d)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const near=(la,ln)=>M.map(m=>({n:m[0],ll:[m[1],m[2]],km:hv(la,ln,m[1],m[2])})).sort((a,b)=>a.km-b.km)[0];
+/* Sample per-km rates for Pune (approximate; real prices change with demand) */
+const R=[["Rapido","Bike taxi",15,6.5,1,"rap"],["Uber","Moto",18,7,1,"ub"],["Ola","Bike",16,6.8,1,"ola"],["inDrive","Moto",14,6.2,1,"ind"],
+["Rapido","Auto",30,13,3,"rap"],["Uber","Auto",35,14,3,"ub"],["Ola","Auto",32,13.5,3,"ola"],["inDrive","Auto",28,12.5,3,"ind"],
+["Rapido","Cab",50,16,4,"rap"],["Uber","Go (cab)",55,17,4,"ub"],["Ola","Mini (cab)",52,16.5,4,"ola"],["inDrive","Cab",48,15.5,4,"ind"]];
+const APPS=["Rapido","Uber","Ola","inDrive"],LG={Rapido:["R","rap"],Uber:["U","ub"],Ola:["O","ola"],inDrive:["iD","ind"]};
+const ppF=(r,km,g)=>Math.round(Math.max(r[2]+r[3]*km,r[2]*1.6)*Math.ceil(g/r[4])/g);
+const span=(seats,km,g)=>{const v=R.filter(r=>r[4]==seats).map(r=>({a:r[0],p:ppF(r,km,g)})).sort((x,y)=>x.p-y.p);return{lo:v[0].p,hi:v[v.length-1].p,app:v[0].a}};
+/* fix destinations that had a placeholder 5.5 km: estimate road km from the real coordinates */
+Object.values(D).forEach(d=>{if(d.km==5.5){const r=x=>x*Math.PI/180,A=VIT,B=d.ll,h=Math.sin(r(B[0]-A[0])/2)**2+Math.cos(r(A[0]))*Math.cos(r(B[0]))*Math.sin(r(B[1]-A[1])/2)**2;d.km=Math.max(1.5,Math.round(12742*Math.asin(Math.sqrt(h))*1.3*10)/10)}});
+</script>
+<script>
+var USER=null;
+function OKEY(){return "pp_outings"+(USER?"_"+USER.id:"")}
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM";return (h%12||12)+":"+pad(mm)+" "+ap};
+const mins=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
+$("dest").innerHTML=Object.entries(D).map(([k,v])=>`<option value="${k}">${v.n.replace(/&amp;/g,"&")}</option>`).join("");
+let sel={};
+function calc(){
+ const d=D[$("dest").value],g=Math.max(1,+$("grp").value||1),bud=+$("bud").value||0,st=mins($("st").value),cf=mins($("cf").value),bf=+$("bf").value||0;
+ const rideMin=Math.round(d.km*2.6+8), pr=R.map(r=>{const one=Math.max(r[2]+r[3]*d.km,r[2]*1.6)*Math.ceil(g/r[4]);return{r,pp:Math.round(one/g),tot:Math.round(one)}}).sort((x,y)=>x.pp-y.pp);
+ const best=pr[0],ret=best.pp*1.1,trip=Math.round(best.pp+ret);
+ const arrive=st+rideMin,leave=cf-rideMin-bf,free=leave-arrive;
+ let actCost=0,actMin=0;(d.acts).forEach((a,i)=>{if(sel[$("dest").value+i]){actCost+=a[1];actMin+=a[2]}});
+ const left=free-actMin;
+ const cls=free<30?"late":free<75?"tight":"safe";
+ $("verdict").innerHTML=`<div class="vd ${cls}">${cls=="late"?"⚠️ Too late — start earlier or pick a closer spot.":cls=="tight"?"⏳ Tight plan — only ~"+free+" min at the spot.":"✅ Safe plan — "+Math.floor(free/60)+"h "+free%60+"m at the spot."} Leave hostel <b>${fmt(st)}</b> · start heading back by <b>${fmt(leave)}</b> to reach before <b>${fmt(cf)}</b>.</div>
+ <p class="sub">🌙 ${d.night}</p>`;
+ const TY=[[1,"🏍️","Bike taxi","1 rider",d.km*2.4+6],[3,"🛺","Auto","seats 3",d.km*3.1+8],[4,"🚕","Cab","seats 4",d.km*2.6+8]];
+ const cell=(r)=>{const p=pr.find(x=>x.r===r);return p};
+ let rows=TY.map(t=>{const cs=APPS.map(ap=>pr.find(x=>x.r[0]==ap&&x.r[4]==t[0])),lo=Math.min(...cs.map(c=>c.pp));
+  return `<tr><th>${t[1]} ${t[2]}<small>${t[3]} · ~${Math.round(t[4])} min</small></th>${cs.map(c=>`<td class="${c.pp==lo?"low":""}"><b>₹${c.pp}</b><small>₹${c.tot} total</small></td>`).join("")}</tr>`}).join("");
+ const head=APPS.map(ap=>`<th><div class="logo ${LG[ap][1]}">${LG[ap][0]}</div>${ap}</th>`).join("");
+ /* bus + metro */
+ const nfV=near(VIT[0],VIT[1]),ntD=near(d.ll[0],d.ll[1]),mlk=hv(nfV.ll[0],nfV.ll[1],ntD.ll[0],ntD.ll[1])*1.2;
+ const busC=d.km>=2?Math.min(30,10+Math.round(d.km*1.2)):0,busM=Math.round(d.km*4+18);
+ let metroO=null;
+ if(nfV.n!=ntD.n&&nfV.km<6&&ntD.km<6&&mlk>=1){const leg=k=>k<=1.5?{m:k*13,c:0,t:"walk"}:{m:k*2.6+5,c:Math.round(8+3.5*k),t:"shared auto"},l1=leg(nfV.km),l2=leg(ntD.km);
+  metroO={c:Math.min(35,10+Math.round(mlk*3.5))+l1.c+l2.c,m:Math.round(l1.m+l2.m+mlk*2+6),t:`${l1.t} to ${nfV.n} → Metro → ${ntD.n} → ${l2.t}`}}
+ const cheapRide=pr[0],pub=[];
+ if(busC)pub.push({ic:"🚌",n:"PMPML bus",c:busC,m:busM,t:"Check the PMPML app for the route number. Slower, but the cheapest."});
+ if(metroO)pub.push({ic:"🚇",n:"Pune Metro",c:metroO.c,m:metroO.m,t:metroO.t+". No surge, no traffic."});
+ const pubH=pub.length?`<h4 class="pubh">🚌🚇 Public transport (per person)</h4>`+pub.map(o=>`<div class="fare"><div class="ic2">${o.ic}</div><div><b>${o.n}</b>${o.c<cheapRide.pp?'<span class="b">Cheaper than any ride</span>':""}<div class="sub">~${o.m} min · ${o.t}</div></div><b>~₹${o.c}</b></div>`).join(""):`<p class="note">🚇 No metro link for this spot — a ride or PMPML bus is the way.</p>`;
+ const cp=pr[0];
+ $("fares").innerHTML=`<div class="hl">💸 Cheapest ride: ${cp.r[0]} ${cp.r[1]} — ₹${cp.pp}/person</div><div class="cmpw"><table class="cmp"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`+pubH+`<p class="note">One-way per-person estimate for ${g} people (sample rates + ~${d.km} km road distance). Return ≈ +10% for night demand. Real prices change with demand — confirm in the app.</p>`;
+ const [la,ln]=d.ll,[a,b]=VIT,n=encodeURIComponent(d.n.replace(/&amp;/g,"&"));
+ const rLink="https://www.rapido.bike/",uLink=`https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${a}&pickup[longitude]=${b}&pickup[nickname]=VIT%20Pune&dropoff[latitude]=${la}&dropoff[longitude]=${ln}&dropoff[nickname]=${n}`;
+ const LK={Rapido:rLink,Uber:uLink,Ola:"https://www.olacabs.com/",inDrive:"https://indrive.com/"},order=[best.r[0],...APPS.filter(x=>x!=best.r[0])];
+ $("book").innerHTML=order.map((ap,i)=>`<a class="btn${i?" alt":""}" href="${LK[ap]}" target="_blank" rel="noopener">${i?ap:"Book on "+ap+" (cheapest) →"}</a>`).join("");
+ $("metro").innerHTML=`<p style="margin:0">${d.metro}</p>`;
+ let t=[`<div><b>${fmt(st)}</b> Leave hostel (${$("from").value})</div>`,`<div><b>${fmt(arrive)}</b> Reach ${d.n}</div>`];
+ (d.acts).forEach((x,i)=>{if(sel[$("dest").value+i])t.push(`<div>· ${x[0].replace(/ \(sample.*\)/,"")} <span class="sub">(${x[2]} min)</span></div>`)});
+ t.push(`<div><b>${fmt(leave)}</b> Start heading back</div><div><b>${fmt(cf-bf)}</b> Reach hostel (buffer starts)</div><div class="cur"><b>${fmt(cf)}</b> Curfew</div>`);
+ $("tl").innerHTML=t.join("");
+ // map
+ let s=`<svg viewBox="0 0 320 320" role="img" aria-label="Walking map"><circle cx="160" cy="160" r="140" fill="none" stroke="var(--line)"/><circle cx="160" cy="160" r="95" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><circle cx="160" cy="160" r="50" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><g fill="var(--mute)" font-size="13" font-weight="700" text-anchor="middle"><text x="160" y="14">N</text><text x="160" y="316">S</text><text x="10" y="165">W</text><text x="310" y="165">E</text></g><circle cx="160" cy="160" r="14" fill="var(--sun)"/><text x="160" y="165" text-anchor="middle" font-size="14">📍</text>`;
+ d.walk.forEach(w=>{const r=Math.min(130,18+w[3]*14),x=160+r*Math.sin(w[2]*Math.PI/180),y=160-r*Math.cos(w[2]*Math.PI/180);
+  s+=`<line x1="160" y1="160" x2="${x}" y2="${y}" stroke="var(--pri)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="15" fill="var(--card)" stroke="var(--pri)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15">${w[0]}</text><text x="${x}" y="${y+28}" text-anchor="middle" font-size="9.5" fill="var(--ink)" font-weight="700">${w[3]} min</text>`});
+ $("svgmap").innerHTML=s+"</svg>";
+ const dirs=["N","NE","E","SE","S","SW","W","NW"];
+ $("walks").innerHTML=d.walk.map(w=>`<div class="sp"><i>${w[0]}</i><div><b>${w[1]}</b><div class="sub">${w[3]} min walk${w[3]?" towards "+dirs[Math.round(w[2]/45)%8]:" · right here"} · ${w[4]}</div></div></div>`).join("")+`<p class="note">Directions are sample/approximate — confirm on the live map.</p>`;
+ $("gmap").href=`https://www.google.com/maps/dir/?api=1&origin=${a},${b}&destination=${la},${ln}&travelmode=driving`;
+ $("food").innerHTML=d.food.map(f=>`<div class="sp"><i>🍽️</i><div><b>${f[0]}</b><div class="sub">${f[1]} · ${f[2]} per person (sample)</div></div></div>`).join("");
+ window.PL={trip,actCost,food:200,g,total:Math.round(trip+actCost+200)};const total=Math.round(trip+actCost+200),over=total>bud;
+ $("spend").innerHTML=`<div class="sub">Round-trip ride ₹${trip} · activities ₹${actCost} · food (sample) ₹200</div><div class="meter ${over?"over":""}"><div style="width:${Math.min(100,bud?total/bud*100:0)}%"></div></div><b>₹${total}</b> of ₹${bud} budget ${over?"— over by ₹"+(total-bud):"— ₹"+(bud-total)+" left"} · time left at spot after activities: <b>${Math.max(0,left)} min</b>${left<0?" ⚠️ too many activities for your time":""}`;
+}
+function drawActs(){const k=$("dest").value;$("acts").innerHTML=D[k].acts.map((a,i)=>`<div class="opt"><input type="checkbox" id="a${i}" ${sel[k+i]?"checked":""}><label for="a${i}">${a[0]}<div class="sub">~${a[2]} min</div></label><span>${a[1]?"₹"+a[1]:"Free"}</span></div>`).join("");
+ D[k].acts.forEach((_,i)=>$("a"+i).onchange=e=>{sel[k+i]=e.target.checked;calc()})}
+["dest","grp","bud","st","cf","bf"].forEach(id=>$(id).addEventListener("input",()=>{if(id=="dest")drawActs();calc()}));
+drawActs();calc();
+/* ---------- Live map ---------- */
+let me=null,here=false,rsel=null,RO=[],lastSrc="";
+let stage=0;
+document.addEventListener("securitypolicyviolation",e=>{if(/frame|child/.test(e.violatedDirective)&&stage<2){stage++;lastSrc="";showRoute()}});
+function fbCard(r){const A=window.GA.split(",").map(Number),B=window.GB.split(",").map(Number),W=320,H=170,p=26,k=Math.cos(A[0]*Math.PI/180),dx=Math.max(.002,Math.abs(B[1]-A[1])*k),dy=Math.max(.002,Math.abs(B[0]-A[0])),sc=Math.min((W-2*p)/dx,(H-2*p)/dy),cx=(A[1]+B[1])/2,cy=(A[0]+B[0])/2,P=q=>[W/2+(q[1]-cx)*k*sc,H/2-(q[0]-cy)*sc],a=P(A),b=P(B);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Route sketch"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--pri)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="${a[0]}" cy="${a[1]}" r="9" fill="var(--sun)"/><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="var(--bad)"/><text x="${Math.max(a[0],24)}" y="${a[1]-14}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Start</text><text x="${Math.min(b[0],W-46)}" y="${b[1]-14}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Destination</text></svg><p>This viewer doesn’t allow embedded maps, so here’s a sketch. Open the route in Google Maps for the live map and turn-by-turn directions (or open this file in your phone’s browser to see the map right here).</p><div class="row"><a class="btn" href="${r.url}" target="_blank" rel="noopener">🗺️ Open ${r.t.split(" (")[0]} route in Google Maps ↗</a></div>`}
+function showRoute(){const r=RO.find(x=>x.id==rsel)||RO[0];if(!r)return;rsel=r.id;$("gopen").href=r.url;document.querySelectorAll("#routes .rc").forEach(c=>c.setAttribute("aria-pressed",c.dataset.r==r.id));
+ if(stage>=2){$("gm").hidden=true;$("gm").parentNode.querySelector(".ph").hidden=true;$("mfb").hidden=false;$("mfb").innerHTML=fbCard(r);return}
+ const A=window.GA.split(",").map(Number),B=window.GB.split(",").map(Number),pd=.02,src=stage==0?`https://www.google.com/maps?saddr=${window.GA}&daddr=${window.GB}&dirflg=${r.flag}&hl=en&output=embed`:`https://www.openstreetmap.org/export/embed.html?bbox=${Math.min(A[1],B[1])-pd},${Math.min(A[0],B[0])-pd},${Math.max(A[1],B[1])+pd},${Math.max(A[0],B[0])+pd}&layer=mapnik&marker=${B[0]},${B[1]}`;
+ if(src!=lastSrc){lastSrc=src;$("gm").src=src}}
+function live(){
+ const d=D[$("dest").value],o=me||VIT,dn=d.n.replace(/&amp;/g,"&"),km=hv(o[0],o[1],d.ll[0],d.ll[1]),nm=near(d.ll[0],d.ll[1]),nmo=near(o[0],o[1]);
+ let h;
+ if(here){const wm=Math.round(nm.km*13);h=`<div class="tip">📍 You’re at <b>${dn}</b>. Nearest metro: <b>${nm.n}</b> — ~${nm.km.toFixed(1)} km (${nm.km<1.5?"~"+wm+" min walk":"short auto ride"}). ${nm.km<1.5?"Walk it and save ₹"+Math.round(30+nm.km*13)+" on a ride.":"Book a bike taxi to the station, then metro back toward Swargate."}</div>`}
+ else if(km<1.5)h=`<div class="tip">🚶 Only <b>${km.toFixed(1)} km</b> away — just walk (~${Math.round(km*13)} min). ₹0 spent!</div>`;
+ else{const cheap=Math.round(Math.max(15+6.5*km,24)),mp=nmo.km<1.5&&nm.km<1.5;h=`<div class="tip">🚖 <b>${km.toFixed(1)} km</b> to go. Bike taxi ≈ <b>₹${cheap}</b> per person (cheapest app). ${mp?`Metro option: walk to <b>${nmo.n}</b> (${nmo.km.toFixed(1)} km) → ride → alight at <b>${nm.n}</b>.`:`Nearest metro to the spot: <b>${nm.n}</b> (${nm.km.toFixed(1)} km away) — ride to it if the road is jammed.`}</div>`}
+ $("advice").innerHTML=h;
+ const from=here?d.ll:o,to=here?VIT:d.ll,a=`${from[0]},${from[1]}`,b=`${to[0]},${to[1]}`;
+ const air=hv(from[0],from[1],to[0],to[1]),road=(!me&&d.km)?d.km:Math.max(.3,air*1.35),g=Math.max(1,Math.min(12,+$("grp").value||1));
+ const nf=near(from[0],from[1]),nt=near(to[0],to[1]),late=(h=>h>=21||h<5)(new Date().getHours());
+ const r5=x=>Math.max(1,Math.round(x)),sb=span(1,road,g),sa=span(3,road,g),sc=span(4,road,g);
+ const mk2=(id,ic,t,mode,min,cost,note,hi)=>({id,ic,t,mode,min:r5(min),cost,note,hi});
+ const L=[];
+ if(road<=5&&!(late&&road>1.5))L.push(mk2("walk","🚶","Walk","walking",road*13,0,road<1.5?"Free and quick — no waiting for a ride.":"Free, but long — fine in daylight."));
+ L.push(mk2("bike","🏍️","Bike taxi (Rapido / Uber / Ola / inDrive)","driving",road*2.4+6,sb.lo,"Quickest through traffic. One rider per bike, so it costs more for a group. Cheapest: "+sb.app+".",sb.hi));
+ L.push(mk2("auto","🛺","Auto (Rapido / Uber / Ola / inDrive)","driving",road*3.1+8,sa.lo,"Seats 3 — cost is split across your group. Cheapest: "+sa.app+".",sa.hi));
+ L.push(mk2("cab","🚕","Cab (Rapido / Uber / Ola / inDrive)","driving",road*2.6+8,sc.lo,"Most comfortable; good for 4 people or late at night. Cheapest: "+sc.app+".",sc.hi));
+ const ml=hv(nf.ll[0],nf.ll[1],nt.ll[0],nt.ll[1])*1.2;
+ if(nf.n!=nt.n&&nf.km<6&&nt.km<6&&ml>=1){
+  const leg=k=>k<=1.5?{m:k*13,c:0,t:"walk"}:{m:k*2.6+5,c:Math.round(8+3.5*k),t:"shared auto"},l1=leg(nf.km),l2=leg(nt.km);
+  L.push(mk2("metro","🚇","Metro: "+nf.n+" → "+nt.n,"transit",l1.m+l2.m+ml*2+6,Math.min(35,10+Math.round(ml*3.5))+l1.c+l2.c,`${l1.t[0].toUpperCase()+l1.t.slice(1)} ~${r5(l1.m)} min to ${nf.n}, ride, then ${l2.t} ~${r5(l2.m)} min from ${nt.n}. No traffic or surge — check the last train.`))}
+ if(road>=2)L.push(mk2("bus","🚌","PMPML bus","transit",road*4+18,Math.min(30,10+Math.round(road*1.2)),"Very cheap, slower. Check the PMPML app for the route number."));
+ L.sort((x,y)=>(x.cost+x.min*1.5)-(y.cost+y.min*1.5));
+ const fast=L.reduce((p,c)=>c.min<p.min?c:p),cheap=L.reduce((p,c)=>c.cost<p.cost?c:p);
+ RO=L.map(x=>({...x,flag:x.mode=="transit"?"r":x.mode=="walking"?"w":"d",url:`https://www.google.com/maps/dir/?api=1&origin=${a}&destination=${b}&travelmode=${x.id=="bike"?"two-wheeler":x.mode}`,tags:[[x==L[0],"Best way","sun"],[x==cheap,"Cheapest","blu"],[x==fast,"Fastest","blu"]].filter(t=>t[0])}));
+ if(!RO.some(x=>x.id==rsel))rsel=RO[0].id;
+ const dur=m=>m>=60?Math.floor(m/60)+"h "+m%60+"m":m+" min";
+ $("rh").textContent=here?"Ways back to VIT main gate":"Ways to get to "+dn.split(",")[0];
+ $("rsub").textContent=`${here?dn.split(",")[0]:"VIT main gate"} → ${here?"VIT main gate":dn.split(",")[0]} · ~${road.toFixed(1)} km by road · prices per person for ${g} ${g>1?"people":"person"}`;
+ $("routes").innerHTML=RO.map(x=>`<div class="rc" data-r="${x.id}" aria-pressed="false"><div class="ic" aria-hidden="true">${x.ic}</div><div class="rt">${x.t}${x.tags.map(t=>`<span class="b ${t[2]}">${t[1]}</span>`).join("")}</div><div class="rs">${x.cost?"~₹"+x.cost+(x.hi>x.cost?"–"+x.hi:"")+"/person":"Free"} · ~${dur(x.min)}</div><div class="rn">${x.note}</div><div class="rb"><button class="btn alt" type="button" data-r="${x.id}">🗺️ Show on map</button><a class="btn alt" href="${x.url}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div>`).join("");
+ window.GA=a;window.GB=b;showRoute();
+ $("gtrans").href=`https://www.google.com/maps/dir/?api=1&origin=${a}&destination=${b}&travelmode=transit`;
+ $("gmetro").href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((here?nt:nm).n+" metro station Pune")}`;
+}
+$("loc").onclick=()=>{navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];live()},()=>{$("advice").innerHTML='<div class="tip">Location blocked — allow it in browser settings. Showing VIT as start.</div>'}):0};
+$("routes").addEventListener("click",e=>{if(e.target.closest("a"))return;const c=e.target.closest(".rc");if(!c)return;rsel=c.dataset.r;showRoute();if(e.target.closest("button"))$("gm").scrollIntoView({behavior:"smooth",block:"center"})});
+$("grp").addEventListener("input",()=>live());
+$("mode").onclick=e=>{rsel=null;here=!here;e.target.textContent=here?"🚗 Show me the ride":"🏢 I'm already at the destination";live()};
+$("dest").addEventListener("input",()=>{rsel=null;here=false;$("mode").textContent="🏢 I'm already at the destination";live()});
+live();
+/* ---------- Full route: VIT gate -> destination -> back ---------- */
+const J={phx:{to:"Ramwadi",chg:"Civil Court",l2:"Aqua Line → towards Ramwadi (last station)",h:[3,7],last:1.2},
+fc:{to:"Deccan Gymkhana",chg:"Civil Court",l2:"Aqua Line → towards Vanaz",h:[3,3],last:0.9},
+kp:{to:"Bund Garden",chg:"Civil Court",l2:"Aqua Line → towards Ramwadi",h:[3,4],last:2.5},
+sw:{to:"Mandai",chg:null,h:[1],last:1.2},
+dagdu:{to:"Budhwar Peth",chg:null,h:[2],last:0.8},
+tulsi:{to:"Mandai",chg:null,h:[1],last:0.6},
+sgs:{to:"Ruby Hall Clinic",chg:"Civil Court",l2:"Aqua Line → towards Ramwadi",h:[3,3],last:2},
+bk:{to:"Ruby Hall Clinic",chg:"Civil Court",l2:"Aqua Line → towards Ramwadi",h:[3,3],last:2},
+saras:{hub:1,last:1.5},parvati:{hub:1,last:2.5}};
+$("mdest").innerHTML=Object.keys(D).map(k=>`<option value="${k}">${D[k].n.replace(/&amp;/g,"&")}</option>`).join("");
+const fareKm=(km,g)=>Math.min(...R.map(r=>Math.round(Math.max(r[2]+r[3]*km,r[2]*1.6)*Math.ceil(g/r[4])/g)));
+const nm_=n=>n.replace(/&amp;/g,"&");
+function mjourney(){
+ const k=$("mdest").value,j=J[k]||{},d=D[k],g=Math.max(1,+$("grp").value||1),no=$("noauto").checked,st=mins($("st").value),cf=mins($("cf").value),bf=+$("bf").value||0;
+ const direct=fareKm(d.km,g),dm=Math.round(d.km*2.6+8);let h="",tot,tmin,rname;
+ if(!j.to&&!j.hub){
+  const O=[{i:"🚖",t:"Rapido / Uber split ("+g+" people)",c:direct,d:"Book one ride from the VIT gate straight to the spot. Compare Rapido and Uber above.",m:dm},{i:"🛺",t:"Shared auto → bus",c:Math.round(20+d.km*4),d:"Shared auto to Swargate, then a PMPML bus towards the area (check the PMPML app for the number).",m:Math.round(d.km*4+20),a:1}].filter(o=>!(no&&o.a)).sort((a,b)=>a.c-b.c);
+  h=`<h3 style="margin-top:12px">🛣️ VIT main gate → ${nm_(d.n)}</h3>`+O.map((o,i)=>`<div class="sp"><i>${o.i}</i><div><b>${o.t}</b>${i==0?'<span class="b">Cheapest</span>':""}<div class="sub">~₹${o.c}/person · ~${o.m} min · ${o.d}</div></div></div>`).join("")+`<p class="note">${d.metro}</p>`;
+  tot=O[0].c;tmin=O[0].m;rname=O[0].t;
+ }else{
+  const rap=fareKm(4,g),O=[
+  {i:"🛺",t:"Shared auto",c:20,d:"Stand on the main road outside the gate and ask for “Swargate”. Fix price before sitting.",m:12,a:1},
+  {i:"🚌",t:"Walk to Upper Depot + PMPML bus",c:15,d:"Via Bibwewadi → Vasant Baug → Swargate: <b>12, 13, 13A, 13B, 41</b>. Metro Shuttle <b>13</b> goes straight to Swargate Metro. Check the PMPML app.",m:25},
+  {i:"🚖",t:"Rapido split ("+g+" people)",c:rap,d:"Cheapest Rapido option for ~4 km, split equally.",m:12}].filter(o=>!(no&&o.a)).sort((a,b)=>a.c-b.c);
+  const best=O[0];
+  h=`<h3 style="margin-top:12px">1️⃣ VIT main gate → Swargate</h3>`+O.map((o,i)=>`<div class="sp"><i>${o.i}</i><div><b>${o.t}</b>${i==0?'<span class="b">Cheapest</span>':""}<div class="sub">~₹${o.c}/person · ~${o.m} min · ${o.d}</div></div></div>`).join("");
+  if(best.c>40)h+=`<div class="tip">💡 Ride feels pricey (₹${best.c}) — try the bus, only about ₹15.</div>`;
+  let mfare=0,mm=0;
+  if(j.to){const hops=j.h.reduce((a,b)=>a+b,0);mfare=Math.min(35,10+Math.round(hops*2.5));mm=hops*3+(j.chg?8:0);
+   h+=`<h3 style="margin-top:14px">2️⃣ Metro</h3><div class="tl"><div><b>Swargate</b> — board <b>Purple Line</b> towards PCMC / Civil Court</div>${j.chg?`<div class="cur"><b>🔁 Change line at ${j.chg}</b> (District Court) — switch to ${j.l2}</div>`:""}<div><b>${j.to}</b> — get off here${k=="phx"?" (end of line)":""}</div></div><p class="sub">${hops} stops · ~${mm} min · ~₹${mfare}/person (sample fare — check Pune Metro app)</p>`}
+  const la=j.last,walk=la<=1.5,ac=Math.round(25+la*12);
+  h+=`<h3 style="margin-top:14px">${j.to?"3️⃣ "+j.to:"2️⃣ Swargate"} → ${nm_(d.n)}</h3><div class="sp"><i>🚶</i><div><b>Walk</b>${walk?'<span class="b">Free</span>':""}<div class="sub">~${la} km · ~${Math.round(la*13)} min${walk?" — doable, save the money!":" — a bit long"}</div></div></div><div class="sp"><i>🛺</i><div><b>Auto / bike taxi</b><div class="sub">~₹${ac}/person if split · ~${Math.round(la*4+3)} min</div></div></div>`;
+  tot=best.c+mfare+(walk?0:ac);tmin=best.m+mm+Math.round(walk?la*13:la*4+3);rname=best.t+(j.to?" + Metro":"");
+ }
+ const leave=cf-bf-tmin,free=leave-(st+tmin);
+ h+=`<h3 style="margin-top:16px">🔙 Return plan</h3><div class="tl"><div><b>${fmt(st)}</b> Leave VIT gate</div><div><b>${fmt(st+tmin)}</b> Reach ${nm_(d.n)}</div><div><b>${fmt(leave)}</b> Start going back (reverse the same route: ${rname})</div><div class="cur"><b>${fmt(cf)}</b> Curfew</div></div>${free<30?'<div class="vd late">⚠️ Very little time at the spot — start earlier.</div>':`<p class="sub">⏱️ About ${Math.floor(free/60)}h ${free%60}m to enjoy there.</p>`}`;
+ h+=`<div class="tip"><b>One way: ~₹${tot}/person</b> via this route vs ~₹${direct}/person Rapido direct. ${tot<direct?"Saves ~₹"+(direct-tot)*2+" each on the round trip.":"Not cheaper than a split ride, but it avoids traffic."}<br>🌙 Late bookings can double ride prices (you saw ~₹150!). Public transport has no surge — but check the <b>last metro/bus time</b> and leave early.</div>`;
+ $("mj").innerHTML=h;
+}
+["mdest","noauto","grp","st","cf","bf"].forEach(id=>$(id).addEventListener("input",mjourney));
+$("dest").addEventListener("input",()=>{$("mdest").value=$("dest").value;mjourney()});
+$("mdest").addEventListener("input",()=>{$("dest").value=$("mdest").value;drawActs();calc();rsel=null;here=false;live()});
+mjourney();
+/* ---------- Extras ---------- */
+function extras(){const g=Math.max(1,+$("grp").value||1),t=document.querySelector("#spend b");if(!t)return;const tot=+t.textContent.replace(/\D/g,"");
+ $("split").innerHTML=`<p style="margin:0">Total for ${g}: <b>₹${tot*g}</b> → <b>₹${tot}</b> each.</p><p class="note">Tip: one person pays on UPI, the rest send ₹${tot} each — add 5% for extras.</p>`}
+const _c=calc;calc=function(){_c();extras()};calc();
+$("sur").onclick=()=>{const bud=+$("bud").value,ok=Object.entries(D).filter(([k,v])=>v.km*2*9<bud*.5);const p=(ok.length?ok:Object.entries(D))[Math.floor(Math.random()*(ok.length||4))];$("sres").innerHTML=`🎉 Try <b>${p[1].n.replace(/&amp;/g,"&")}</b> — ${p[1].night}`;$("dest").value=p[0];$("dest").dispatchEvent(new Event("input"))};
+$("wa").onclick=()=>{const d=D[$("dest").value];const m=`Outing plan 🎓 ${d.n.replace(/&amp;/g,"&")} · leave ${fmt(mins($("st").value))} · back before ${fmt(mins($("cf").value))} · ${$("grp").value} people, budget ₹${$("bud").value}/p. Made with Pune Pocket`;window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank")};
+
+/* ===== v3 additions ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MEM={};let memWarn=false;
+const LS={get(k,f){try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}try{return k in MEM?JSON.parse(MEM[k]):f}catch(e){return f}},set(k,v){const j=JSON.stringify(v);try{localStorage.setItem(k,j);delete MEM[k];return true}catch(e){MEM[k]=j;if(!memWarn){memWarn=true;say("Browser storage is blocked here, so accounts last only until you close this tab")}return true}}};
+let _tt;const say=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove("on"),2800)};
+const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN"),mn=t=>/^\d\d:\d\d$/.test(t)?mins(t):null,nmk=k=>nm_(D[k].n);
+const copyTxt=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>say("Copied to clipboard ✅"),()=>say("Couldn't copy — please copy manually")):say("Copy isn't supported in this browser");
+/* theme */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t=="dark"?"☀️":"🌙";$("theme").title=t=="dark"?"Switch to light mode":"Switch to dark mode"}
+let _th=null;try{_th=localStorage.getItem("pp_theme")}catch(e){}
+setTheme(_th=="dark"||_th=="light"?_th:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("theme").onclick=()=>{const t=document.documentElement.dataset.theme=="dark"?"light":"dark";setTheme(t);try{localStorage.setItem("pp_theme",t)}catch(e){}};
+/* SAMPLE data — verify in official apps */
+const LAST={metro:"22:00",note:"Last-metro time (~10 PM) and bus availability are SAMPLE guidance — verify in the Pune Metro and PMPML apps. Buses thin out after ~10:30 PM."};
+const LV=["Quiet","Light","Moderate","Busy","Packed"];
+const OH={tribeca:["11:00","23:00","7–9 PM",[2,3,5]],fc:["08:00","23:00","6–9 PM",[2,4,5]],kp:["09:00","23:00","6–9 PM",[2,3,4]],sw:["09:00","21:00","4–7 PM",[3,4,2]],phx:["11:00","23:30","Weekday evenings",[2,3,5]],amanora:["11:00","23:00","Weekday evenings",[2,3,4]],seasons:["10:00","22:30","Weekday evenings",[1,2,3]],sgs:["10:00","22:00","Weekday evenings",[2,3,3]],bk:["10:00","23:00","5–8 PM",[2,3,4]],dagdu:["05:00","22:00","Weekdays 5–7 PM",[3,5,3]],tulsi:["10:00","21:00","Before 6 PM",[4,5,2]],okayama:["06:00","20:00","Before 5 PM",[1,2,1]],saras:["06:00","20:30","Before 6 PM",[2,3,1]],parvati:["05:30","20:00","Before 6 PM",[2,3,1]]};
+function ctx(){const k=$("dest").value,d=D[k],st=mn($("st").value),c0=mn($("cf").value);if(st==null||c0==null)return null;return{k,d,st,cf:c0<=st?c0+1440:c0,bf:Math.max(0,+$("bf").value||0),ride:Math.round(d.km*2.6+8),act:d.acts.reduce((a,x,i)=>a+(sel[k+i]?x[2]:0),0)}}
+function chk(){const g=+$("grp").value,b=$("bud").value,m=[];if(!Number.isInteger(g)||g<1||g>30)m.push("People must be a whole number from 1 to 30.");if(b===""||!(+b>=0))m.push("Budget can't be empty or negative.");if(mn($("st").value)==null||mn($("cf").value)==null)m.push("Choose valid leave and curfew times.");if($("bf").value===""||+$("bf").value<0)m.push("Safety buffer must be 0 or more.");$("fe").innerHTML=m.map(esc).join("<br>");return !m.length}
+/* safety check */
+let leaveAt=null,remT=null;
+function tick(){const el=$("cd");if(!el||leaveAt==null)return;const n=new Date();let df=leaveAt-(n.getHours()*60+n.getMinutes());if(df<-720)df+=1440;el.textContent=df>=0?`⏱️ Leave the spot in ${Math.floor(df/60)}h ${df%60}m (at ${fmt(leaveAt)})`:`⏱️ Today's leave-by time (${fmt(leaveAt)}) has already passed`}
+function safety(c){const j=J[c.k]||{},hasM=!!j.to,ro=$("rmode");ro.querySelector('option[value="metro"]').disabled=!hasM;if(!hasM)ro.value="ride";
+ let back=c.ride,lim=1e9;
+ if(ro.value=="metro"){const hp=j.h.reduce((a,b)=>a+b,0),lm=Math.round(j.last<=1.5?j.last*13:j.last*4+3);back=lm+hp*3+(j.chg?8:0)+12;lim=mn(LAST.metro)-lm-5}
+ const byCf=c.cf-c.bf-back,leave=Math.min(byCf,lim),plan=c.st+c.ride+c.act,slack=leave-plan,cls=slack<0?"late":slack<30?"tight":"safe";
+ $("sf").innerHTML=`<div class="vd ${cls}">${cls=="late"?"⛔ Will miss curfew":cls=="tight"?"⏳ Tight":"✅ Safe"} — leave the spot by <b>${fmt(leave)}</b> to be home before <b>${fmt(c.cf)}</b> (return ≈ ${back} min + ${c.bf} min buffer).</div>${lim<byCf?`<div class="tip">🚇 The last metro (~${fmt(mn(LAST.metro))}, sample) is what sets your leave-by time. Miss it and you'd need a pricey late ride.</div>`:""}<p class="sub">${slack<0?`Your ticked activities run until ${fmt(plan)} — ${plan-leave} min too long. Drop one or start earlier.`:`About ${slack} min spare after your ticked activities.`}</p><p id="cd" class="sub" style="font-weight:700"></p><p class="note">${LAST.note}</p>`;
+ leaveAt=((leave%1440)+1440)%1440;tick();return leave}
+$("rmode").addEventListener("input",()=>calc());
+$("remind").onclick=async()=>{if(!("Notification" in window)){say("Notifications aren't supported in this browser");return}
+ let p=Notification.permission;if(p=="default")p=await Notification.requestPermission();if(p!="granted"){say("Notifications are blocked — allow them in browser settings");return}
+ clearTimeout(remT);const n=new Date();let df=leaveAt-15-(n.getHours()*60+n.getMinutes()+n.getSeconds()/60);if(df<-720)df+=1440;
+ if(df<=0){say("Less than 15 minutes left — start heading back soon!");return}
+ remT=setTimeout(()=>{try{new Notification("Pune Pocket 🌙",{body:"Leave in 15 minutes to reach the hostel before curfew."})}catch(e){}},df*60000);say("Reminder set — keep this tab open")};
+setInterval(tick,30000);
+/* hours & crowd */
+function hoursCard(c,leave){const o=OH[c.k],el=$("oh");if(!o){el.innerHTML="";return}
+ const op=mins(o[0]),cl=mins(o[1]),n=new Date(),nw=n.getHours()*60+n.getMinutes(),ar=(c.st+c.ride)%1440,lv=((leave%1440)+1440)%1440;
+ const now=nw>=op&&nw<cl?(cl-nw<=60?["w","Closes in "+(cl-nw)+" min"]:["","Open now"]):["x","Closed now"];
+ const w=[];if(ar>=cl)w.push("It closes at "+fmt(cl)+" — you'd arrive at "+fmt(ar)+".");else{if(ar<op)w.push("Opens at "+fmt(op)+" — you'd arrive early at "+fmt(ar)+".");if(cl<lv)w.push("Closes at "+fmt(cl)+", before your leave-by time "+fmt(lv)+".")}
+ const bl=ar<960?0:ar<1140?1:2,lvl=o[3][bl];
+ el.innerHTML=`<div class="card"><h3>🕒 Hours &amp; crowd <span class="b ${now[0]}">${now[1]}</span></h3><p style="margin:0">Typically open <b>${fmt(op)} – ${fmt(cl)}</b> · best time: <b>${o[2]}</b></p>${w.map(x=>`<div class="vd late" style="font-weight:600">⚠️ ${esc(x)}</div>`).join("")}<p class="sub" style="margin:10px 0 0">Expected crowd when you arrive (${fmt(ar)}): <b>${LV[lvl-1]}</b></p><div class="bar ${lvl>=4?"hi":""}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=lvl?"on":""}"></i>`).join("")}</div><p class="note">Sample hours and crowd estimates — confirm on Google Maps before you go.</p></div>`}
+/* weather (Open-Meteo, no key) */
+const WX={};
+function wxDraw(c){const w=WX[c.k],el=$("wx");if(!w){el.innerHTML="";return}let mx=0,t=0,n=0;for(let h=Math.floor(c.st/60);h<=Math.ceil(c.cf/60)&&h<w.p.length;h++){mx=Math.max(mx,w.p[h]||0);if(w.t[h]!=null){t+=w.t[h];n++}}
+ const r=mx>=50;el.innerHTML=`<div class="card ${r?"rainy":""}"><h3>${r?"☔":"🌤️"} Evening weather</h3><p style="margin:0">${r?`<b>Rain likely (${mx}%)</b> during your outing. Prefer metro or bus over a bike taxi, carry an umbrella and leave a little earlier.`:`Looks mostly dry (max rain chance ${mx}%).`}${n?` About ${Math.round(t/n)}°C.`:""}</p></div>`}
+async function wxLoad(c){if(c.k in WX){wxDraw(c);return}WX[c.k]=null;wxDraw(c);
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.d.ll[0]}&longitude=${c.d.ll[1]}&hourly=precipitation_probability,temperature_2m&timezone=Asia%2FKolkata&forecast_days=2`);if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.hourly.precipitation_probability))throw 0;WX[c.k]={p:j.hourly.precipitation_probability,t:j.hourly.temperature_2m};const c2=ctx();if(c2)wxDraw(c2)}catch(e){WX[c.k]=null}}
+/* hook into calc */
+function enh(){rQ();if(!chk()){["sf","oh","wx"].forEach(i=>$(i).innerHTML="");return}const c=ctx();if(!c)return;const lv=safety(c);hoursCard(c,lv);wxLoad(c)}
+const _c2=calc;calc=function(){_c2();try{enh()}catch(e){console.error(e)}};
+/* ---------- Expense tracker ---------- */
+const EX={p:[],e:[],u:{},custom:false,edit:null};
+const defPeople=()=>{const g=Math.min(12,Math.max(1,Math.round(+$("grp").value)||1));EX.p=Array.from({length:g},(_,i)=>i?"Friend "+(i+1):(USER&&USER.id!="guest"?USER.name.split(" ")[0].slice(0,20):"You"))};
+const xerr=m=>{$("xe").textContent=m||""};
+function rP(){$("ppl").innerHTML=EX.p.map(n=>`<span class="pill">${esc(n)}<button type="button" data-n="${esc(n)}" aria-label="Remove ${esc(n)}">×</button></span>`).join("");
+ $("xp").innerHTML=EX.p.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+ $("xs").innerHTML=EX.p.map(n=>`<label class="ck"><input type="checkbox" value="${esc(n)}" checked> ${esc(n)}</label>`).join("")}
+function bal(){const paid={},share={};EX.p.forEach(n=>{paid[n]=0;share[n]=0});
+ EX.e.forEach((x,ix)=>{paid[x.by]=(paid[x.by]||0)+x.a;const n=x.sh.length,b=Math.floor(x.a/n),r=x.a-b*n;x.sh.forEach((s,i)=>{share[s]=(share[s]||0)+b+(((i+ix)%n)<r?1:0)})});
+ const net={};Object.keys(paid).forEach(n=>net[n]=paid[n]-(share[n]||0));return{paid,share,net}}
+function settle(net){const c=[],d=[],o=[];Object.entries(net).forEach(([n,v])=>{if(v>0)c.push([n,v]);else if(v<0)d.push([n,-v])});
+ while(c.length&&d.length){c.sort((a,b)=>b[1]-a[1]);d.sort((a,b)=>b[1]-a[1]);const m=Math.min(c[0][1],d[0][1]);o.push({f:d[0][0],t:c[0][0],a:m});c[0][1]-=m;d[0][1]-=m;if(!c[0][1])c.shift();if(!d[0][1])d.shift()}return o}
+let XS=[];
+function rX(){
+ $("xl").innerHTML=EX.e.length?EX.e.map(x=>`<div class="sp"><div style="flex:1"><b>${esc(x.d)}</b> · ${rs(x.a)}<div class="sub">Paid by ${esc(x.by)} · ${x.sh.length==EX.p.length?"split equally":"split: "+x.sh.map(esc).join(", ")}</div></div><button class="mini" data-ed="${x.id}" type="button" aria-label="Edit ${esc(x.d)}">✏️</button><button class="mini" data-del="${x.id}" type="button" aria-label="Delete ${esc(x.d)}">🗑️</button></div>`).join(""):'<p class="sub">No expenses yet — add one or use quick add.</p>';
+ const b=bal();XS=settle(b.net);
+ $("xb").innerHTML=`<div class="bl sub"><b>Person</b><b>Paid</b><b>Share</b><b>Balance</b></div>`+EX.p.map(n=>`<div class="bl"><span>${esc(n)}</span><span>${rs(b.paid[n])}</span><span>${rs(b.share[n])}</span><span class="${b.net[n]>0?"pos":b.net[n]<0?"neg":""}">${b.net[n]>0?"+":""}${rs(b.net[n])}</span></div>`).join("");
+ $("xset").innerHTML=XS.length?XS.map((s,i)=>`<div class="sp"><div style="flex:1"><b>${esc(s.f)}</b> pays <b>${esc(s.t)}</b> ${rs(s.a)}<div class="row" style="margin:6px 0 0"><input data-u="${esc(s.t)}" value="${esc(EX.u[s.t]||"")}" placeholder="${esc(s.t)}'s UPI id (name@bank)" aria-label="UPI id of ${esc(s.t)}" style="flex:1;min-width:150px"><button class="btn alt mini2" data-pay="${i}" type="button">Pay via UPI</button></div></div></div>`).join(""):'<p class="sub">'+(EX.e.length?"All settled ✅":"Add expenses to see who owes whom.")+"</p>";
+ rQ()}
+function rQ(){const P=window.PL;if(!P)return;const it=[["Ride (round trip)","🚖",P.trip*P.g],["Activities","🎮",P.actCost*P.g],["Food (sample)","🍜",P.food*P.g]].filter(i=>i[2]>0);rQ.it=it;$("xq").innerHTML=it.map((i,ix)=>`<button class="btn alt mini2" type="button" data-q="${ix}">${i[1]} ${i[0]} · ${rs(i[2])}</button>`).join("")}
+function stopEdit(){EX.edit=null;$("xd").value="";$("xa").value="";$("xt").textContent="Add expense";$("xadd").textContent="Add expense";$("xcan").hidden=true;$("xs").querySelectorAll("input").forEach(i=>i.checked=true)}
+$("padd").onclick=()=>{const v=$("pn").value.trim().replace(/\s+/g," ");if(!v)return xerr("Type a name first.");if(v.length>20)return xerr("Names can be up to 20 characters.");if(EX.p.some(x=>x.toLowerCase()==v.toLowerCase()))return xerr("That name is already added.");if(EX.p.length>=20)return xerr("Maximum 20 people.");EX.p.push(v);EX.custom=true;$("pn").value="";xerr();rP();rX()};
+$("ppl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;if(EX.e.some(x=>x.by==n||x.sh.includes(n)))return xerr("Edit or delete the expenses involving "+n+" first.");if(EX.p.length<=1)return xerr("Keep at least one person.");EX.p=EX.p.filter(x=>x!=n);EX.custom=true;xerr();rP();rX()};
+$("xadd").onclick=()=>{const d=$("xd").value.trim(),a=Math.round(+$("xa").value),by=$("xp").value,sh=[...$("xs").querySelectorAll("input:checked")].map(i=>i.value);
+ const er=!d?"Enter what the expense was for.":d.length>40?"Description is too long.":!isFinite(a)||a<1?"Enter an amount of at least ₹1.":a>100000?"Amount looks too large (max ₹1,00,000).":!by?"Add at least one person.":!sh.length?"Pick at least one person who shared it.":"";
+ if(er)return xerr(er);xerr();
+ if(EX.edit!=null){const x=EX.e.find(x=>x.id==EX.edit);if(x)Object.assign(x,{d,a,by,sh})}else EX.e.push({id:EX.e.reduce((m,x)=>Math.max(m,x.id),0)+1,d,a,by,sh});
+ stopEdit();rX()};
+$("xcan").onclick=()=>{stopEdit();xerr()};
+$("xl").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.del){EX.e=EX.e.filter(x=>x.id!=b.dataset.del);if(EX.edit==b.dataset.del)stopEdit();rX()}
+ else if(b.dataset.ed){const x=EX.e.find(x=>x.id==b.dataset.ed);if(!x)return;EX.edit=x.id;$("xd").value=x.d;$("xa").value=x.a;$("xp").value=x.by;$("xs").querySelectorAll("input").forEach(i=>i.checked=x.sh.includes(i.value));$("xt").textContent="Edit expense";$("xadd").textContent="Save changes";$("xcan").hidden=false;$("xd").focus()}};
+$("xq").onclick=e=>{const b=e.target.closest("button");if(!b||!rQ.it)return;const i=rQ.it[+b.dataset.q];if(!i)return;EX.e.push({id:EX.e.reduce((m,x)=>Math.max(m,x.id),0)+1,d:i[0],a:Math.round(i[2]),by:EX.p[0],sh:EX.p.slice()});rX();say("Added — change who paid if needed")};
+$("xset").addEventListener("input",e=>{if(e.target.dataset.u)EX.u[e.target.dataset.u]=e.target.value.slice(0,50)});
+$("xset").onclick=e=>{const b=e.target.closest("button[data-pay]");if(!b)return;const s=XS[+b.dataset.pay],u=((s&&EX.u[s.t])||"").trim();if(!/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(u))return say("Enter a valid UPI id like name@bank");location.href=`upi://pay?pa=${u}&pn=${encodeURIComponent(s.t)}&am=${s.a}&cu=INR&tn=${encodeURIComponent("Pune Pocket")}`};
+const sumTxt=()=>{const t=EX.e.reduce((a,x)=>a+x.a,0),s=settle(bal().net);return `Pune Pocket · ${nmk($("dest").value)}\nTotal spent ${rs(t)}\n`+(s.length?s.map(x=>`${x.f} pays ${x.t} ${rs(x.a)}`).join("\n"):"All settled ✅")};
+$("xcopy").onclick=()=>copyTxt(sumTxt());
+$("xwa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(sumTxt()),"_blank","noopener");
+$("grp").addEventListener("input",()=>{if(!EX.custom&&!EX.e.length){defPeople();rP();rX()}});
+/* ---------- Save, open & share ---------- */
+function snap(withU){const k=$("dest").value;return{k,g:+$("grp").value,b:+$("bud").value,s:$("st").value,c:$("cf").value,f:+$("bf").value,a:D[k].acts.map((_,i)=>sel[k+i]?1:0).join(""),p:EX.p,e:EX.e.map(x=>[x.d,x.a,x.by,x.sh]),u:withU?EX.u:{}}}
+function cleanPlan(o){try{if(!o||!D[o.k])return null;const n=(v,lo,hi,df)=>{v=+v;return isFinite(v)?Math.min(hi,Math.max(lo,v)):df},tm=(v,df)=>/^\d\d:\d\d$/.test(v)?v:df,nv=v=>String(v).replace(/[\u0000-\u001f]/g,"").trim().slice(0,20);
+ const p=(Array.isArray(o.p)?o.p:[]).map(nv).filter((v,i,a)=>v&&a.findIndex(w=>w.toLowerCase()==v.toLowerCase())==i).slice(0,20);
+ const e=(Array.isArray(o.e)?o.e:[]).slice(0,100).map(x=>({d:String(x[0]).replace(/[\u0000-\u001f]/g,"").slice(0,40),a:Math.round(n(x[1],0,100000,0)),by:nv(x[2]),sh:(Array.isArray(x[3])?x[3]:[]).map(nv).filter(v=>p.includes(v))})).filter(x=>x.d&&x.a>0&&p.includes(x.by)&&x.sh.length);
+ const u={};if(o.u&&typeof o.u=="object")Object.keys(o.u).slice(0,20).forEach(k=>{if(p.includes(k)&&/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(String(o.u[k])))u[k]=String(o.u[k]).slice(0,50)});
+ return{k:o.k,g:Math.round(n(o.g,1,12,3)),b:n(o.b,0,100000,800),s:tm(o.s,"17:30"),c:tm(o.c,"21:30"),f:Math.round(n(o.f,0,120,15)),a:String(o.a||"").replace(/[^01]/g,"").slice(0,12),p,e,u}}catch(x){return null}}
+function applyPlan(o){$("grp").value=o.g;$("bud").value=o.b;$("st").value=o.s;$("cf").value=o.c;$("bf").value=o.f;$("dest").value=o.k;$("dest").dispatchEvent(new Event("input"));
+ sel={};[...o.a].forEach((v,i)=>{if(v=="1")sel[o.k+i]=true});drawActs();
+ if(o.p.length){EX.p=o.p;EX.custom=true}EX.e=o.e.map((x,i)=>({id:i+1,...x}));EX.u=o.u||{};stopEdit();rP();rX();calc();mjourney()}
+const outs=()=>{const a=LS.get(OKEY(),[]);return Array.isArray(a)?a.filter(o=>o&&o.d&&D[o.d.k]&&typeof o.ts=="number"&&typeof o.name=="string"):[]};
+function rO(){const a=outs();
+ $("ol").innerHTML=a.length?a.slice().reverse().map(o=>`<div class="sp"><div style="flex:1"><b>${esc(o.name)}</b><div class="sub">${esc(nmk(o.d.k))} · ${new Date(o.ts).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})} · ${rs(o.spend||0)}${o.est?" (est.)":""}</div></div><button class="btn alt mini2" data-o="${o.id}" data-a="open" type="button">Open</button><button class="btn alt mini2" data-o="${o.id}" data-a="dup" type="button">Duplicate</button><button class="btn alt mini2" data-o="${o.id}" data-a="del" type="button" aria-label="Delete ${esc(o.name)}">🗑️</button></div>`).join(""):'<p class="sub">Nothing saved yet — plan an outing and tap “Save outing”.</p>';
+ const by={};a.forEach(o=>{const m=new Date(o.ts).toISOString().slice(0,7);by[m]=(by[m]||0)+(+o.spend||0)});const ks=Object.keys(by).sort().slice(-6),mx=Math.max(1,...ks.map(k=>by[k]));
+ $("oc").innerHTML=ks.length?`<svg viewBox="0 0 ${ks.length*50+10} 150" role="img" aria-label="Spend by month">`+ks.map((k,i)=>{const h=Math.round(by[k]/mx*90),x=10+i*50;return `<rect x="${x}" y="${115-h}" width="36" height="${h}" rx="6" fill="var(--pri)"/><text x="${x+18}" y="${109-h}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${rs(by[k])}</text><text x="${x+18}" y="136" text-anchor="middle" font-size="11" fill="var(--mute)">${new Date(k+"-15").toLocaleString("en-IN",{month:"short"})}</text>`}).join("")+`</svg><p class="note">Actual expenses where added, otherwise the plan estimate for the group.</p>`:'<p class="sub">Save an outing to see your monthly spend.</p>'}
+function saveAll(a){if(!LS.set(OKEY(),a.slice(-50)))say("Couldn't save — browser storage is blocked or full");rO()}
+$("save").onclick=()=>{if(!chk())return say("Fix the highlighted plan fields first");const o=snap(true),a=outs(),ex=EX.e.reduce((s,x)=>s+x.a,0),name=($("oname").value.trim()||nmk(o.k)+" outing").slice(0,40);
+ a.push({id:Date.now(),ts:Date.now(),name,d:o,spend:ex||Math.round((window.PL?PL.total:0)*o.g),est:!ex});saveAll(a);$("oname").value="";say("Outing saved ✅")};
+$("ol").onclick=e=>{const b=e.target.closest("button[data-o]");if(!b)return;const a=outs(),o=a.find(x=>x.id==b.dataset.o);if(!o)return;
+ if(b.dataset.a=="del")saveAll(a.filter(x=>x!==o));
+ else if(b.dataset.a=="dup"){a.push({...o,id:Date.now(),ts:Date.now(),name:(o.name+" (copy)").slice(0,40)});saveAll(a);say("Duplicated")}
+ else{const c=cleanPlan(o.d);if(!c)return say("That saved outing is damaged");applyPlan(c);document.getElementById("plan").scrollIntoView();say("Outing opened")}};
+$("share").onclick=()=>{const h="#p="+btoa(unescape(encodeURIComponent(JSON.stringify(snap(false))))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");copyTxt(location.href.split("#")[0]+h)};
+function loadHash(){if(!location.hash.startsWith("#p="))return;try{const o=cleanPlan(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3).replace(/-/g,"+").replace(/_/g,"/"))))));if(!o)throw 0;applyPlan(o);say("Shared plan loaded 🎉")}catch(e){say("That shared link looks damaged, so it was ignored")}}
+addEventListener("hashchange",loadHash);
+/* reveal on scroll */
+document.querySelectorAll("section").forEach(x=>x.classList.add("rv"));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll(".rv").forEach(x=>io.observe(x))}else document.querySelectorAll(".rv").forEach(x=>x.classList.add("in"));
+</script>
+<script>
+defPeople();rP();rO();calc();rX();loadHash();
+
+/* ===== Login / sign up (browser-only demo accounts) ===== */
+const rnd=n=>{const a=new Uint8Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);return[...a].map(x=>x.toString(16).padStart(2,"0")).join("")};
+async function hp(pw,salt){if(window.crypto&&crypto.subtle){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:100000,hash:"SHA-256"},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}let h=5381;const t=salt+pw;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return"w"+h.toString(16)}
+const users=()=>{const a=LS.get("pp_users",[]);return Array.isArray(a)?a.filter(u=>u&&u.id&&u.email&&u.hash&&u.salt&&typeof u.name=="string"):[]};
+const lockEls=()=>document.querySelectorAll("header,.hero,.wrap,footer");
+let amode="login",fails=0,lockTo=0;
+function setMode(m){amode=m;const su=m=="signup";$("atl").setAttribute("aria-selected",!su);$("ats").setAttribute("aria-selected",su);$("fn").hidden=!su;$("fc").hidden=!su;
+ $("at").textContent=su?"Create your account":"Welcome back";$("asub").textContent=su?"Save outings and split bills with friends.":"Log in to see your saved outings.";$("asend").textContent=su?"Create account":"Log in";$("ap").autocomplete=su?"new-password":"current-password";$("aerr").textContent="";$("pwm").hidden=!su;["ae","ap","an","ac"].forEach(i=>$(i).removeAttribute("aria-invalid"));strength()}
+function strength(){const p=$("ap").value,sc=Math.min(4,(p.length>=6)+(p.length>=10)+(/[A-Z]/.test(p)&&/[a-z]/.test(p))+(/\d/.test(p)&&/[^A-Za-z0-9]/.test(p)||p.length>=14)),i=$("pwm").firstChild;i.style.width=p?(sc*25+(sc?0:10))+"%":"0";i.style.background=sc<=1?"var(--bad)":sc<=2?"var(--sun)":"var(--ok)"}
+$("ap").addEventListener("input",strength);
+function enter(u,keep,quiet){USER=u;try{sessionStorage.removeItem("pp_sess");localStorage.removeItem("pp_sess");(keep?localStorage:sessionStorage).setItem("pp_sess",u.id)}catch(e){}
+ $("auth").hidden=true;lockEls().forEach(x=>x.inert=false);$("usr").hidden=false;$("un").textContent=u.name;$("av").textContent=(u.name[0]||"?").toUpperCase();
+ if(!EX.custom&&!EX.e.length){defPeople();rP();rX()}rO();if(!quiet)say("Welcome, "+u.name.split(" ")[0]+" 👋")}
+$("atl").onclick=()=>setMode("login");$("ats").onclick=()=>setMode("signup");
+$("ashow").onclick=()=>{const p=$("ap"),sh=p.type=="password";p.type=sh?"text":"password";$("ac").type=p.type;$("ashow").setAttribute("aria-label",sh?"Hide password":"Show password")};
+$("aguest").onclick=()=>enter({id:"guest",name:"Guest"},$("akeep").checked);
+$("af").addEventListener("submit",async e=>{e.preventDefault();const er=(m,f)=>{$("aerr").textContent=m;if(f&&m){const el=$(f);el.setAttribute("aria-invalid","true");el.focus()}},btn=$("asend"),em=$("ae").value.trim().toLowerCase(),pw=$("ap").value;er("");["ae","ap","an","ac"].forEach(i=>$(i).removeAttribute("aria-invalid"));
+ if(Date.now()<lockTo)return er("Too many attempts — please wait "+Math.ceil((lockTo-Date.now())/1000)+" seconds.","ap");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return er("Enter a valid email address.","ae");
+ if(pw.length<6)return er("Password must be at least 6 characters.","ap");
+ btn.disabled=true;
+ try{await seedP;const us=users();
+  if(amode=="signup"){const nm=$("an").value.trim().replace(/\s+/g," ");
+   if(nm.length<2)return er("Enter your full name (at least 2 characters).","an");
+   if(pw!==$("ac").value)return er("The two passwords don't match.","ac");
+   if(us.some(u=>u.email==em))return er("An account with this email already exists — please log in.","ae");
+   const salt=rnd(16),u={id:"u"+Date.now().toString(36)+rnd(3),name:nm,email:em,salt,hash:await hp(pw,salt),ts:Date.now()};us.push(u);
+   if(!LS.set("pp_users",us))return er("Couldn't save the account — browser storage is blocked or full.");
+   if(!LS.get("pp_migrated",false)){const old=LS.get("pp_outings",null);if(Array.isArray(old))LS.set("pp_outings_"+u.id,old);LS.set("pp_migrated",true)}
+   enter(u,$("akeep").checked)}
+  else{const u=us.find(x=>x.email==em);
+   if(!u)return er("No account found for this email — tap “Sign up” to create one, or use the demo account.","ae");
+   if((await hp(pw,u.salt))!=u.hash){if(++fails>=5){fails=0;lockTo=Date.now()+30000}return er("Incorrect password. Try again.","ap")}
+   fails=0;enter(u,$("akeep").checked)}
+ }catch(x){console.error(x);er("Something went wrong: "+(x&&x.message?x.message:"please try again."))}finally{btn.disabled=false}});
+function signOut(){try{sessionStorage.removeItem("pp_sess");localStorage.removeItem("pp_sess")}catch(e){}
+ USER=null;EX.e=[];EX.u={};EX.custom=false;EX.p=[];try{stopEdit()}catch(e){}defPeople();rP();rX();rO();
+ $("af").reset();$("akeep").checked=true;setMode("login");$("usr").hidden=true;$("un").textContent="";$("av").textContent="";
+ $("auth").hidden=false;lockEls().forEach(x=>x.inert=true);scrollTo(0,0);
+ if(location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+ say("Logged out");setTimeout(()=>$("ae").focus(),50)}
+$("lo").onclick=signOut;
+const seedP=(async()=>{try{if(users().some(u=>u.email=="demo@punepocket.com"))return;const salt=rnd(16),us=users();us.push({id:"udemo",name:"Demo Student",email:"demo@punepocket.com",salt,hash:await hp("Demo@123",salt),ts:Date.now()});LS.set("pp_users",us)}catch(e){}})();
+$("ademo").onclick=()=>{setMode("login");$("ae").value="demo@punepocket.com";$("ap").value="Demo@123";$("aerr").textContent="";$("asend").focus()};
+(function(){try{localStorage.setItem("pp_t","1");localStorage.removeItem("pp_t")}catch(e){$("astore").hidden=false}})();
+/* start locked, restore session if any */
+lockEls().forEach(x=>x.inert=true);
+(function(){let sv=null,keep=false;try{sv=sessionStorage.getItem("pp_sess");if(!sv){sv=localStorage.getItem("pp_sess");keep=!!sv}}catch(e){}
+ if(sv=="guest")enter({id:"guest",name:"Guest"},keep,true);else{const u=users().find(x=>x.id==sv);if(u)enter(u,keep,true);else setTimeout(()=>$("ae").focus(),50)}})();
+</script>
+<script>
+/* motion and navigation polish */
+(function(){
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+const fade=el=>{if(el&&!calm.matches&&el.animate)el.animate([{opacity:.2,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.7,.2,1)"})};
+/* fade results when the destination changes */
+document.getElementById("dest").addEventListener("change",()=>document.querySelectorAll("section .card:not(.form)").forEach(fade));
+/* cross-fade the theme switch */
+const st=setTheme;setTheme=t=>{document.startViewTransition&&!calm.matches?document.startViewTransition(()=>st(t)):st(t)};
+/* highlight the section on screen */
+if(!("IntersectionObserver" in window))return;
+const links=[...document.querySelectorAll('header nav a[href^="#"]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash=="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+links.forEach(a=>{const s=document.getElementById(a.hash.slice(1));if(s)io.observe(s)});
+})();
+</script>
+</body></html>
